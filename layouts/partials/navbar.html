@@ -36,69 +36,379 @@
 {{ end }}
 
 
-<div class="flex items-center justify-between py-5">
-  <div class="flex items-center">
-    <a href="{{ $logoLink }}">
-      <img src="{{ $logo.RelPermalink }}" class="py-5 w-10 lg:w-14 min-w-10" alt="{{ $title }}" title="{{ $title }}" style="min-width: 15rem;" />
-    </a>
-  </div>
-  <div class="hidden lg:block">
-    <ul class="flex items-center">
-      {{ range $menu }}
-        <li class="px-5">
-          <a
-            href="{{ .link }}"
-            alt="{{ .description }}"
-            title="{{ .description }}"
-            target="{{ .target }}"
-            class="cursor-pointer font-normal text-base">
-            {{ .text }}
-          </a>
-        </li>
-      {{ end }}
-      {{ if $buttonEnabled }}
-        <li class="px-5">
-          <a href="{{ $buttonLink }}" target="{{ $buttonTarget }}">
-            <button
-              class="px-10 py-4 bg-white hover:bg-gray-600 hover:text-white rounded-lg font-normal text-base transition duration-300">
-              {{ $buttonText }}
-            </button>
-          </a>
-        </li>
-      {{ end }}
-    </ul>
-  </div>
-
-  <div class="block lg:hidden mt-2">
-    <button @click="mobileMenu = true">
-      <i class="bx bx-menu text-3xl"></i>
-    </button>
-  </div>
-</div>
-
 <div
-  class="pointer-events-none fixed inset-0 min-h-screen bg-black bg-opacity-75 opacity-0 lg:hidden"
-  :class="{ 'opacity-100 pointer-events-auto': mobileMenu }">
-  <div class="absolute right-0 min-h-screen bg-gray-200 py-5 px-10 w-2/3 sm:w-1/3">
-    <button class="absolute top-0 right-0 mt-9 mr-4" @click="mobileMenu = false">
-      <i class="bx bx-x text-4xl"></i>
-    </button>
-    <ul class="mt-12 flex flex-col">
-      {{ range $menu }}
-        <li class="py-2">
-          <a
-            href="{{ .link }}"
-            alt="{{ .description }}"
-            title="{{ .description }}"
-            target="{{ .target }}"
-            class="cursor-pointer font-normal">
-            {{ .text }}
-          </a>
+  x-data="{
+    contactModal: false,
+    copied: false,
+    sending: false,
+    sent: false,
+    errorMsg: '',
+    form: {
+      name: '',
+      email: '',
+      subject: 'Critical Infrastructure & Cloud Migration',
+      message: '',
+      honeypot: ''
+    },
+    topics: [
+      'AI & Multi-Agent Platforms',
+      'Critical Infrastructure & Cloud Migration',
+      'Cloud Adoption & Multi-Cloud (AWS / GCP)',
+      'Kubernetes, Security & High Availability'
+    ],
+    async sendEmail() {
+      if (this.form.honeypot) return;
+      this.sending = true;
+      this.sent = false;
+      this.errorMsg = '';
+      const subjText = `[devjlopez.com] ${this.form.subject || 'Engineering Inquiry'} — from ${this.form.name}`;
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: '436d17fb-b5ef-4845-af41-de61f6c7fd94',
+            name: this.form.name,
+            email: this.form.email,
+            subject: subjText,
+            from_name: 'devjlopez.com Contact Modal',
+            topic: this.form.subject,
+            message: this.form.message,
+            botcheck: this.form.honeypot
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          this.sent = true;
+          this.form.name = '';
+          this.form.email = '';
+          this.form.message = '';
+        } else {
+          this.errorMsg = data.message || 'Could not send message right now. Please try again.';
+        }
+      } catch (err) {
+        this.errorMsg = 'Network error sending message. Please check your connection or use Open in Gmail below.';
+      } finally {
+        this.sending = false;
+      }
+    },
+    openGmail() {
+      const subj = encodeURIComponent(`[devjlopez.com] ${this.form.subject || 'Engineering Inquiry'} — from ${this.form.name}`);
+      const body = encodeURIComponent(`Name: ${this.form.name}\nEmail: ${this.form.email}\nTopic: ${this.form.subject}\n\nMessage:\n${this.form.message}`);
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=sjavierlopez@gmail.com&su=${subj}&body=${body}`, '_blank');
+    },
+    copyDetails() {
+      const text = `To: sjavierlopez@gmail.com\nSubject: ${this.form.subject}\nFrom: ${this.form.name} (${this.form.email})\n\n${this.form.message}`;
+      navigator.clipboard.writeText(text);
+      this.copied = true;
+      setTimeout(() => { this.copied = false; }, 2500);
+    }
+  }"
+  @keydown.escape.window="contactModal = false">
+
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-100 font-poppins">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="{{ $logoLink }}" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ff5714] to-amber-500 flex items-center justify-center text-white font-bold text-base shadow-md shadow-orange-500/20">D</span>
+        <span class="text-xl font-extrabold tracking-wider text-slate-900 uppercase">DEVJLOPEZ</span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-slate-700">
+        {{ range $index, $item := $menu }}
+          {{ if not (in $item.link "mailto:") }}
+            <li>
+              <a
+                href="{{ $item.link }}"
+                alt="{{ $item.description }}"
+                title="{{ $item.description }}"
+                target="{{ $item.target }}"
+                class="cursor-pointer transition {{ if eq $index 0 }}text-[#ff5714] font-semibold{{ else }}hover:text-[#ff5714]{{ end }}">
+                {{ if eq $item.text "Home" }}
+                  <span x-text="lang === 'es' ? 'Inicio' : 'Home'">Home</span>
+                {{ else if eq $item.text "Experience" }}
+                  <span x-text="lang === 'es' ? 'Experiencia' : 'Experience'">Experience</span>
+                {{ else if eq $item.text "Projects" }}
+                  <span x-text="lang === 'es' ? 'Proyectos' : 'Projects'">Projects</span>
+                {{ else if eq $item.text "Posts" }}
+                  <span x-text="lang === 'es' ? 'Blog' : 'Posts'">Posts</span>
+                {{ else }}
+                  {{ $item.text }}
+                {{ end }}
+              </a>
+            </li>
+          {{ end }}
+        {{ end }}
+        <li>
+          <button
+            type="button"
+            @click="contactModal = true"
+            class="inline-flex items-center gap-1.5 py-2 px-4 rounded-xl bg-orange-50 hover:bg-[#ff5714] text-[#ff5714] hover:text-white border border-orange-200/80 font-semibold text-xs transition shadow-sm cursor-pointer">
+            <i class="bx bx-message-square-dots text-base"></i>
+            <span x-text="lang === 'es' ? 'Contáctame' : 'Get in Touch'">Get in Touch</span>
+          </button>
         </li>
-      {{ end }}
-      <li class="py-2">
-        <a href="/files/Andrew Molyuk.pdf" target="_blank" class="cursor-pointer font-normal">Get my CV</a>
-      </li>
-    </ul>
+      </ul>
+
+      <!-- Language Switcher + Muvico Orange Social Buttons + CV -->
+      <div class="hidden sm:flex items-center gap-2">
+        <!-- EN / ES Switcher Pill -->
+        <div class="inline-flex items-center p-0.5 rounded-xl bg-gray-100 border border-gray-200 mr-1">
+          <button
+            type="button"
+            @click="setLang('en')"
+            :class="lang === 'en' ? 'bg-[#ff5714] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+            EN
+          </button>
+          <button
+            type="button"
+            @click="setLang('es')"
+            :class="lang === 'es' ? 'bg-[#ff5714] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+            ES
+          </button>
+        </div>
+
+        <a href="https://www.linkedin.com/in/devjlopez/" target="_blank" title="LinkedIn" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white shadow-md shadow-orange-500/25 transition">
+          <i class="bx bxl-linkedin text-lg"></i>
+        </a>
+        <a href="https://github.com/Javlopez" target="_blank" title="GitHub" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white shadow-md shadow-orange-500/25 transition">
+          <i class="bx bxl-github text-lg"></i>
+        </a>
+        <button
+          type="button"
+          @click="contactModal = true"
+          title="Get in Touch"
+          class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white shadow-md shadow-orange-500/25 transition cursor-pointer">
+          <i class="bx bx-envelope text-lg"></i>
+        </button>
+        {{ if $buttonEnabled }}
+          <a href="{{ $buttonLink }}" target="{{ $buttonTarget }}" class="ml-1 py-2 px-4 rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white text-xs font-semibold shadow-md shadow-orange-500/25 transition">
+            <span x-text="lang === 'es' ? 'Ver mi CV' : '{{ $buttonText }}'">{{ $buttonText }}</span>
+          </a>
+        {{ end }}
+      </div>
+
+      <div class="flex items-center gap-2 lg:hidden">
+        <div class="inline-flex sm:hidden items-center p-0.5 rounded-xl bg-gray-100 border border-gray-200">
+          <button type="button" @click="setLang('en')" :class="lang === 'en' ? 'bg-[#ff5714] text-white' : 'text-slate-600'" class="px-2 py-1 rounded-lg text-[11px] font-bold">EN</button>
+          <button type="button" @click="setLang('es')" :class="lang === 'es' ? 'bg-[#ff5714] text-white' : 'text-slate-600'" class="px-2 py-1 rounded-lg text-[11px] font-bold">ES</button>
+        </div>
+        <button @click="mobileMenu = true" class="text-slate-800 hover:text-[#ff5714] transition">
+          <i class="bx bx-menu text-3xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div
+    class="pointer-events-none fixed inset-0 z-50 min-h-screen bg-black bg-opacity-75 opacity-0 lg:hidden font-poppins"
+    :class="{ 'opacity-100 pointer-events-auto': mobileMenu }">
+    <div class="absolute right-0 min-h-screen bg-white py-6 px-8 w-2/3 sm:w-1/3 shadow-2xl">
+      <button class="absolute top-0 right-0 mt-6 mr-6 text-slate-700 hover:text-[#ff5714]" @click="mobileMenu = false">
+        <i class="bx bx-x text-4xl"></i>
+      </button>
+      <ul class="mt-12 flex flex-col gap-3">
+        {{ range $menu }}
+          {{ if not (in .link "mailto:") }}
+            <li>
+              <a
+                href="{{ .link }}"
+                alt="{{ .description }}"
+                title="{{ .description }}"
+                target="{{ .target }}"
+                @click="mobileMenu = false"
+                class="cursor-pointer font-medium text-slate-800 hover:text-[#ff5714] transition block py-1">
+                {{ .text }}
+              </a>
+            </li>
+          {{ end }}
+        {{ end }}
+        <li class="pt-2">
+          <button
+            type="button"
+            @click="mobileMenu = false; contactModal = true"
+            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-slate-900 hover:bg-[#ff5714] text-white text-sm font-semibold transition">
+            <i class="bx bx-message-square-dots text-lg"></i>
+            <span>Get in Touch</span>
+          </button>
+        </li>
+        {{ if $buttonEnabled }}
+          <li class="pt-1">
+            <a href="{{ $buttonLink }}" target="_blank" class="w-full inline-flex items-center justify-center py-2.5 px-5 rounded-xl bg-[#ff5714] text-white text-sm font-semibold shadow-md shadow-orange-500/25">
+              {{ $buttonText }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+
+  <!-- GET IN TOUCH MODAL -->
+  <div
+    x-show="contactModal"
+    style="display: none;"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm font-poppins">
+
+    <!-- Modal Box -->
+    <div
+      @click.away="contactModal = false"
+      x-transition:enter="transition ease-out duration-200"
+      x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+      x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+      class="relative w-full max-w-xl rounded-3xl bg-white border border-gray-100 shadow-2xl overflow-hidden">
+
+      <!-- Top Dark Banner Header -->
+      <div class="relative bg-slate-900 px-6 py-6 sm:px-8 sm:py-7 text-white">
+        <button
+          type="button"
+          @click="contactModal = false"
+          class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-[#ff5714] text-white flex items-center justify-center transition cursor-pointer">
+          <i class="bx bx-x text-2xl"></i>
+        </button>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff5714]/20 border border-[#ff5714]/40 text-[#ff5714] text-[11px] font-semibold uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff5714]"></span>
+          <span>Let's Solve It Together</span>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-bold mt-2.5 leading-snug pr-8">
+          Facing challenges with <span class="text-[#ff5714]">AI, Security</span>, or <span class="text-[#ff5714]">Critical Cloud Migrations</span>?
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed font-normal">
+          Whether you are migrating mission-critical infrastructure to or between clouds (AWS / GCP), scaling Kubernetes without downtime, hardening security & compliance, or deploying production AI agents—send me a message below.
+        </p>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form @submit.prevent="sendEmail()" class="p-6 sm:p-8 space-y-4 bg-white">
+        <!-- Honeypot -->
+        <input type="text" x-model="form.honeypot" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <!-- Success Banner -->
+        <div
+          x-show="sent"
+          x-transition
+          class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-start gap-3">
+          <i class="bx bxs-check-circle text-emerald-500 text-xl shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-bold">Message sent successfully!</div>
+            <p class="text-emerald-700 text-xs mt-0.5">Thank you for reaching out. I will review your message and reply to your email shortly.</p>
+          </div>
+        </div>
+
+        <!-- Error / Activation Notice Banner -->
+        <div
+          x-show="errorMsg"
+          x-transition
+          class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+          <i class="bx bxs-info-circle text-amber-500 text-lg shrink-0 mt-0.5"></i>
+          <span x-text="errorMsg"></span>
+        </div>
+
+        <!-- Quick Topic Selector Chips -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+            Quick Topic (Click to select or type your own below)
+          </label>
+          <div class="flex flex-wrap gap-1.5">
+            <template x-for="topic in topics" :key="topic">
+              <button
+                type="button"
+                @click="form.subject = topic"
+                :class="form.subject === topic ? 'bg-[#ff5714] text-white border-[#ff5714]' : 'bg-gray-50 text-slate-600 border-gray-200 hover:border-[#ff5714]/50'"
+                class="text-[11px] font-medium px-3 py-1.5 rounded-xl border transition cursor-pointer"
+                x-text="topic"></button>
+            </template>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+            <input
+              type="text"
+              required
+              x-model="form.name"
+              placeholder="Jane Doe"
+              class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-slate-900 focus:outline-none focus:border-[#ff5714] focus:bg-white transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Email *</label>
+            <input
+              type="email"
+              required
+              x-model="form.email"
+              placeholder="jane@company.com"
+              class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-slate-900 focus:outline-none focus:border-[#ff5714] focus:bg-white transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Subject *</label>
+          <input
+            type="text"
+            required
+            x-model="form.subject"
+            placeholder="e.g., Zero-downtime Kubernetes migration / AI Architecture"
+            class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-slate-900 focus:outline-none focus:border-[#ff5714] focus:bg-white transition" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">How can I help? (Project details or challenge) *</label>
+          <textarea
+            rows="4"
+            required
+            x-model="form.message"
+            placeholder="Tell me briefly about your current infrastructure, AI/security challenge, or cloud migration goals..."
+            class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-slate-900 focus:outline-none focus:border-[#ff5714] focus:bg-white transition resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              @click="copyDetails()"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-800 transition cursor-pointer">
+              <i class="bx bx-copy text-base text-[#ff5714]"></i>
+              <span x-text="copied ? 'Copied! (sjavierlopez@gmail.com)' : 'Copy message'"></span>
+            </button>
+            <button
+              type="button"
+              @click="openGmail()"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#ff5714] transition cursor-pointer">
+              <i class="bx bxl-gmail text-base text-[#ff5714]"></i>
+              <span>Open in Gmail</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button
+              type="button"
+              @click="contactModal = false"
+              class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-gray-100 transition cursor-pointer">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              :disabled="sending"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ff5714] hover:bg-[#e0480b] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-orange-500/30 transition cursor-pointer">
+              <i class="bx text-base" :class="sending ? 'bx-loader-alt animate-spin' : 'bx-send'"></i>
+              <span x-text="sending ? 'Sending...' : 'Send Message'"></span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
 </div>

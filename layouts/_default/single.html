@@ -1,15 +1,46 @@
 {{ define "main" }}
-  <div class="container max-w-screen-xl mx-auto px-4">
-    <div class="grid grid-cols-1 gap-6">
-      <div class="bg-gray-50 px-8 py-10 rounded-md post-content">
+  {{ $secData := cond (eq site.Language.Lang "es") site.Data.es.sections site.Data.sections }}
+  {{ $ui := $secData.ui }}
+  <style>
+    body { background-color: #ffffff !important; color: #0f172a !important; }
+  </style>
+
+  <!-- Muvico Dark Post Header Banner with Curved Bottom SVG Wave -->
+  <div class="relative py-20 lg:py-28 bg-[url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center font-poppins">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/90 to-slate-950/95"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+      <span class="text-xs uppercase tracking-[2px] text-[#ff5714] font-semibold">{{ $ui.technical_article }}</span>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mt-2 leading-tight">{{ .Title }}</h1>
+      <div class="mt-6 text-xs text-white/60">
+        <a href="{{ site.Home.RelPermalink }}" class="hover:text-white transition">DevJlopez</a>
+        <i class="bx bx-chevron-right align-middle mx-1"></i>
+        <a href="/posts/" class="hover:text-white transition">Posts</a>
+        <i class="bx bx-chevron-right align-middle mx-1"></i>
+        <span class="text-white font-medium">{{ .Title }}</span>
+      </div>
+    </div>
+    <!-- Curved SVG Wave Divider -->
+    <div class="absolute -bottom-px inset-x-0 overflow-hidden text-white">
+      <svg class="w-full h-auto scale-[2.0] origin-top" viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-6 py-14 font-poppins">
+    <div class="bg-white rounded-2xl post-content">
+      {{ if .Params.image }}
         <img
-          class="rounded-md mb-4 w-full"
-          src="{{ .RelPermalink }}/{{ .Params.image }}"
+          class="rounded-2xl shadow-lg mb-8 w-full max-h-[460px] object-cover"
+          src="{{ .RelPermalink }}{{ .Params.image }}"
           alt="{{ .Title }}"
           title="{{ .Title }}" />
-        <h1 class="font-medium text-gray-700 text-3xl md:text-4xl mb-5">{{ .Title }}</h1>
+      {{ end }}
+      <div class="mb-6 pb-4 border-b border-gray-100">
         {{ partial "partials/posts/meta.html" . }}
+      </div>
 
+      <div class="prose max-w-none text-slate-700 leading-relaxed">
         {{ .Content | safeHTML }}
       </div>
     </div>

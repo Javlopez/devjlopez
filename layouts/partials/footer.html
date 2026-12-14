@@ -7,11 +7,12 @@
   {{ if .copyright }}{{ $copyright = .copyright }}{{ end }}
 {{ end }}
 
-{{ partial "footer/socials.html" }}
+<div class="max-w-6xl mx-auto px-6">
+  {{ partial "footer/socials.html" }}
 
-
-<div class="pb-5 text-center text-lg font-light">
-  <div title="hugo-porto v{{ trim (partial "footer/version.html") "\n\r " }}">
-    {{ $copyright }}
+  <div class="pb-8 text-center text-lg font-light text-slate-500">
+    <div title="hugo-porto v{{ trim (partial "footer/version.html") "\n\r " }}">
+      {{ $copyright }}
+    </div>
   </div>
 </div>

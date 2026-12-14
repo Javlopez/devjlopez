@@ -1,0 +1,64 @@
+[[slide]]
+  category = "Kubernetes & Cloud-Native Orchestration"
+  title = "Kubernetes: Multi-Region Clusters, Zero-Downtime Upgrades & Operators"
+  logo = "/img/tech/kubernetes.svg"
+  summary = "Led multiple company-wide Kubernetes upgrades and zero-downtime cluster migrations across US/EU multi-region production environments (EKS, GKE, KOPS, KubeOne & bare-metal)."
+  highlights = [
+    "Multi-region cluster administration, PodDisruptionBudgets & VPC CNI custom networking to eliminate IP exhaustion",
+    "Dynamic node provisioning with Karpenter (Graviton/ARM64) & event-driven pod autoscaling with KEDA",
+    "Custom Kubernetes Operators & CRDs in Go (upstream CNCF Rook-Ceph contributor) + GitOps with ArgoCD, Flux CD & Helm"
+  ]
+
+[[slide]]
+  category = "Cloud Architecture, IaC & FinOps"
+  title = "AWS & GCP: Scalable Architectures, Networking & +40% Cost Reduction"
+  logo = "/img/tech/aws-logo.svg"
+  summary = "End-to-end ownership of multi-account, multi-region cloud infrastructure defined 100% as code with Pulumi (TypeScript & Go, 200+ PRs) and Terraform."
+  highlights = [
+    "+40% AWS infrastructure cost reduction via Graviton/ARM64 migration, Savings Plans, Reserved Instances & S3 tiering",
+    "Zero-downtime cloud migrations (AWS to GCP developer VM fleet, SchoolControl & Síclo AWS modernizations)",
+    "Multi-region VPC networking, Cloudflare/Ploy DNS migrations, Tailscale mesh & Vanta (HIPAA / SOC 2) compliance"
+  ]
+
+[[slide]]
+  category = "Backend Architecture & Distributed Systems"
+  title = "Go (Golang) & Python: High-Concurrency Microservices & Migrations"
+  logo = "/img/tech/go.svg"
+  summary = "15+ years architecting distributed systems, gRPC/REST APIs serving 1M+ daily requests, and leading legacy-to-modern language migrations."
+  highlights = [
+    "Led Python-to-Go (Airvet) and PHP-to-Python (GFI/Kerio) migrations: +40% performance, -35% latency & -60% memory",
+    "Tuned high-throughput Go worker services from 91% → 43% CPU and reduced DB write IOPS from 135K → 26K",
+    "Built Genesis (self-service Ceph control plane in Go & gRPC) and high-volume transactional engines (Síclo, Linio)"
+  ]
+
+[[slide]]
+  category = "AI Platform & Agentic Workflows"
+  title = "Claude, LangGraph, Bedrock & MCP: Production Multi-Agent AI"
+  logo = "/img/tech/anthropic.svg"
+  summary = "Architecting autonomous multi-agent LLM platforms and integrating AI-native engineering workflows into daily production."
+  highlights = [
+    "Built Moneycast: 12-service Go + Python platform with LangGraph agent committees (Haiku → Sonnet → Opus) & RAG over pgvector",
+    "Developed custom Model Context Protocol (MCP) servers in Go and automated IaC & incident triage with Claude Code"
+  ]
+
+[[slide]]
+  category = "Databases, Storage & High Availability"
+  title = "PostgreSQL / Aurora, MySQL, Redis, MongoDB & Ceph Storage"
+  logo = "/img/tech/postgresql.svg"
+  summary = "Deep database engineering across relational, NoSQL, in-memory, and distributed cloud-native block/object/file storage."
+  highlights = [
+    "Zero-downtime Aurora PostgreSQL Blue/Green upgrades, connection pool scaling (5K → 10K) & autovacuum optimization",
+    "Consolidated Temporal workflow clusters and offloaded visibility to OpenSearch to eliminate PostgreSQL contention",
+    "Optimized billion-record SQL queries (Aurea/Lyris), high-availability MySQL/Redis clusters & distributed Rook-Ceph storage"
+  ]
+
+[[slide]]
+  category = "SRE, Observability, Linux & Leadership"
+  title = "Linux, Debian, Ansible, Jenkins, Datadog, Prometheus & Tech Leadership"
+  logo = "/img/tech/linux.svg"
+  summary = "From bare-metal Linux kernel tuning and CI/CD automation to building and leading 20-person engineering organizations as CTO / Head of Engineering."
+  highlights = [
+    "Cut MTTR by 60% and production incidents by 50% with Datadog APM, Prometheus, Grafana & NodeLocal DNSCache",
+    "Automated end-to-end CI/CD with GitHub Actions, ArgoCD, Jenkins, Ansible & Bash, cutting deploys from hours to minutes",
+    "Built & led a 20-person engineering org at Síclo and served as hands-on CTO / Chief Architect at ClickBus, GFI & Aurea"
+  ]

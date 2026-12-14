@@ -17,7 +17,7 @@
 
   {{ range sort $sections ".weight" }}
     {{ if .enabled }}
-      <section id="{{ .id }}">
+      <section id="{{ .id }}" class="scroll-mt-24">
         {{ partial (printf "sections/%s.html" (replace (lower .id) " " "-")) . }}
       </section>
     {{ end }}

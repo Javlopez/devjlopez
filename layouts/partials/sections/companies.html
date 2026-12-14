@@ -16,38 +16,36 @@
 
 <style>
   .logo-grayscale {
-  opacity: 0.1; /* Muestra los logos en un tono gris */
-  transition: opacity 0.3s ease-in-out; /* Transición suave de opacidad */
+  opacity: 0.35;
+  transition: opacity 0.3s ease-in-out;
 }
-
 .logo-grayscale:hover {
-  opacity: 1; /* Devuelve los logos a su color original al pasar el mouse */
+  opacity: 1;
 }
 </style>
 
-<h2 class="text-center p-5 text-4xl md:text-5xl lg:text-7xl font-medium font-poppins text-gray-400">
-</h2>
-<div class="-mx-5 flex flex-wrap text-gray-600">
-  <div class="bg-white py-24 sm:py-32"></div>
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <h2 class="text-center text-lg font-semibold leading-8 text-gray-900"> {{ $title }}</h2>
-    <div class="mx-auto mt-10 grid max-w-lg grid-cols-4 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-6 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-5" style="display: inline-flex;">
+{{ $secData := cond (eq site.Language.Lang "es") site.Data.es.sections site.Data.sections }}
+{{ $title := "Proud to have earned the trust of these companies" }}
+{{ with $secData.ui }}{{ with .companies_title }}{{ $title = . }}{{ end }}{{ end }}
+<div class="py-12 text-gray-600">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
+    <h2 class="text-center text-lg font-semibold leading-8 text-gray-900">{{ $title }}</h2>
+    <div class="mx-auto mt-8 flex flex-wrap items-center justify-center gap-y-8">
       {{ range site.Data.sections.companies.slides }}
-      <a href="{{ .url }}" target="_blank" style="padding: 0 12px;" class="logo-grayscale">
-        {{ $image := .image }} 
-        {{ with resources.Get $image }}
+      {{ $slide := . }}
+      <a href="{{ .url }}" target="_blank" rel="noopener" class="logo-grayscale flex w-1/3 items-center justify-center px-2 sm:w-1/4 lg:w-[12.5%]" aria-label="{{ .title }}">
+        {{ with resources.Get .image }}
           {{ if eq .MediaType.SubType "svg" }}
-          <img class="col-span-2 max-h-12 object-contain lg:col-span-1" src="{{ .Permalink }}" alt="{{ $.title }}" width="158" height="48">
-          {{ else }} 
+            <img class="max-h-7 w-auto object-contain sm:max-h-9" src="{{ .RelPermalink }}" alt="{{ $slide.title }}">
+          {{ else }}
             {{ $resized := .Fit "158x48" }}
-            <img class="col-span-2 max-h-12 object-contain lg:col-span-1" src="{{ $resized.Permalink }}" alt="{{ $.title }}" width="158" height="48">
+            <img class="max-h-7 w-auto object-contain sm:max-h-9" src="{{ $resized.RelPermalink }}" alt="{{ $slide.title }}" width="158" height="48">
           {{ end }}
         {{ end }}
       </a>
-      {{end}}
+      {{ end }}
     </div>
   </div>
-</div>
 </div>
 
 

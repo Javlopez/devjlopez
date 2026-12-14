@@ -10,27 +10,198 @@
 }}
 
 {{/* Custom data from configuration file */}}
-{{ with site.Data.sections.skills }}
+{{ $secData := cond (eq site.Language.Lang "es") site.Data.es.sections site.Data.sections }}
+{{ $ui := $secData.ui }}
+{{ with $secData.skills }}
   {{ $skills = slice }}
   {{ if .title }}{{ $title = .title }}{{ end }}
   {{ if .skill }}{{ $skills = .skill }}{{ end }}
 {{ end }}
+{{ $slides := $secData.slides.slide }}
 
-<h2 class="text-4xl md:text-5xl lg:text-7xl p-5 text-center font-medium font-poppins text-gray-400">
-  {{ $title }}
-</h2>
-<div class="-mx-5 flex flex-wrap text-gray-600 text-center">
-  {{ range $skills }}
-    <div class="w-full md:w-1/2 lg:w-1/3 px-5">
-      <div class="mb-9 rounded-xl p-7 sm:p-9 lg:px-6 xl:px-9 bg-gray-50">
-        <i class="bx {{ .icon }} text-5xl mx-auto pb-5"></i>
-        <div>
-          <h3 class="mb-4 text-lg font-medium sm:text-xl lg:text-lg xl:text-xl">{{ .title }}</h3>
-          <p class="text-lg font-light">
-            {{ .text }}
-          </p>
+<style>
+  .hex-wrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hex-wrap svg.hex-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(30deg);
+    transition: transform 0.5s ease, fill 0.5s ease;
+  }
+  .group:hover .hex-wrap svg.hex-bg {
+    transform: rotate(60deg) scale(1.08);
+  }
+</style>
+
+<div class="relative font-poppins">
+  <!-- Dark Photographic Header Banner with Interactive Experience & Technology Slider + Curved Bottom Wave -->
+  <div
+    x-data="{
+      activeSlide: 0,
+      totalSlides: {{ len $slides }},
+      timer: null,
+      startTimer() {
+        this.timer = setInterval(() => {
+          this.activeSlide = (this.activeSlide + 1) % this.totalSlides;
+        }, 6500);
+      },
+      stopTimer() {
+        if (this.timer) clearInterval(this.timer);
+      },
+      goTo(idx) {
+        this.activeSlide = idx;
+        this.stopTimer();
+        this.startTimer();
+      },
+      prev() {
+        this.goTo((this.activeSlide - 1 + this.totalSlides) % this.totalSlides);
+      },
+      next() {
+        this.goTo((this.activeSlide + 1) % this.totalSlides);
+      },
+      init() {
+        this.startTimer();
+      }
+    }"
+    @mouseenter="stopTimer()"
+    @mouseleave="startTimer()"
+    class="relative pt-20 pb-28 lg:pt-24 lg:pb-36 bg-[url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/90 to-slate-950/95"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <!-- Top Header -->
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[2px] text-[#ff5714] font-semibold">{{ $ui.what_i_do_badge }}</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1.5">{{ $ui.what_i_do_title }}</h2>
+      </div>
+
+      <!-- Quick Filter Pills for the Slider -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        {{ range $idx, $slide := $slides }}
+          <button
+            @click="goTo({{ $idx }})"
+            :class="activeSlide === {{ $idx }} ? 'bg-[#ff5714] text-white border-[#ff5714] shadow-lg shadow-orange-500/30' : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-2 cursor-pointer">
+            <img src="{{ $slide.logo }}" alt="{{ $slide.category }}" class="w-4 h-4 object-contain" />
+            <span>{{ $slide.category }}</span>
+          </button>
+        {{ end }}
+      </div>
+
+      <!-- Slider Card Container -->
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Prev Button -->
+        <button
+          @click="prev()"
+          aria-label="Previous slide"
+          class="hidden md:flex absolute -left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-[#ff5714] text-white border border-white/15 items-center justify-center transition shadow-lg cursor-pointer">
+          <i class="bx bx-chevron-left text-2xl"></i>
+        </button>
+
+        <!-- Next Button -->
+        <button
+          @click="next()"
+          aria-label="Next slide"
+          class="hidden md:flex absolute -right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-[#ff5714] text-white border border-white/15 items-center justify-center transition shadow-lg cursor-pointer">
+          <i class="bx bx-chevron-right text-2xl"></i>
+        </button>
+
+        <!-- Active Slide Content -->
+        <div class="rounded-3xl bg-slate-900/80 backdrop-blur-md border border-white/10 p-6 sm:p-9 shadow-2xl">
+          {{ range $idx, $slide := $slides }}
+            <div x-show="activeSlide === {{ $idx }}" {{ if ne $idx 0 }}style="display: none;"{{ end }} x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b border-white/10">
+                <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center p-2.5 shrink-0 shadow-md">
+                  <img src="{{ $slide.logo }}" alt="{{ $slide.title }}" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[#ff5714]">{{ $slide.category }}</span>
+                  <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">{{ $slide.title }}</h3>
+                </div>
+              </div>
+
+              <p class="text-slate-300 text-sm sm:text-base mt-5 leading-relaxed font-normal">{{ $slide.summary }}</p>
+
+              <ul class="mt-5 space-y-2.5">
+                {{ range $slide.highlights }}
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 font-normal">
+                    <i class="bx bxs-check-circle text-[#ff5714] text-lg shrink-0 mt-0.5"></i>
+                    <span>{{ . }}</span>
+                  </li>
+                {{ end }}
+              </ul>
+            </div>
+          {{ end }}
+
+          <!-- Bottom Dots + Counter -->
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              {{ range $idx, $_ := $slides }}
+                <button
+                  @click="goTo({{ $idx }})"
+                  :class="activeSlide === {{ $idx }} ? 'w-8 bg-[#ff5714]' : 'w-2 bg-white/30 hover:bg-white/60'"
+                  class="h-2 rounded-full transition-all duration-300 cursor-pointer"></button>
+              {{ end }}
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span x-text="(activeSlide + 1) + ' / ' + totalSlides"></span>
+              <div class="flex md:hidden gap-1 ml-2">
+                <button @click="prev()" class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center"><i class="bx bx-chevron-left"></i></button>
+                <button @click="next()" class="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center"><i class="bx bx-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  {{ end }}
+
+    <!-- Muvico Curved SVG Wave Divider -->
+    <div class="absolute -bottom-px inset-x-0 overflow-hidden text-white">
+      <svg class="w-full h-auto scale-[2.0] origin-top" viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 6 Hexagon Feature Cards (Exact Muvico Services Layout) -->
+  <div class="bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-x-8 gap-y-14">
+        {{ range $skills }}
+          <div class="group text-center px-4 flex flex-col justify-between">
+            <div>
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+                <i class="bx {{ .icon }} text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">
+                {{ .title }}
+              </h3>
+              <p class="text-slate-500 text-[15px] mt-3 leading-relaxed font-normal text-left sm:text-center">
+                {{ .text }}
+              </p>
+            </div>
+            {{ with .tags }}
+              <div class="mt-5 pt-3 flex flex-wrap justify-center gap-1.5">
+                {{ range . }}
+                  <span class="px-2.5 py-1 text-xs font-medium bg-orange-50 text-[#ff5714] border border-orange-100 rounded-lg">{{ . }}</span>
+                {{ end }}
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
 </div>

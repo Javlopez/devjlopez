@@ -1,15 +1,40 @@
+title = "Featured Projects & Open Source"
+
 [[project]]
-  title = "Rook contributor"
+  title = "Moneycast — Multi-Agent LLM Trading & Intelligence Platform"
+  subtitle = "Full-Stack AI Architecture · Go Transactional Core · Python LangGraph & RAG"
   text = [
-   "During my time contributing to the Rook project, I worked extensively with Go and Kubernetes, improving various aspects of the platform. My contributions included enhancing Helm charts, improve core functionality, and improving documentation to ensure clarity and ease of use.",
-   "I also played a key role in writing and optimizing tests to ensure the robustness of the system. These efforts helped improve the overall functionality and reliability of Rook, strengthening its integration with Kubernetes."
+    "Designed and built end-to-end as a supervised multi-agent financial trading platform pairing a high-concurrency Go transactional engine (portfolio management, real-time risk guardrails, order routing, REST API, and a custom Model Context Protocol [MCP] server) with a Python ML/AI microservice over gRPC/Protobuf.",
+    "Implemented a LangGraph multi-agent committee that escalates across Claude models (Haiku → Sonnet → Opus) via Amazon Bedrock & Claude API, combined with Retrieval-Augmented Generation (RAG) over PostgreSQL + pgvector and a locally fine-tuned LLM (QLoRA served on vLLM/Ollama) for low-cost financial sentiment analysis. Includes three Next.js / React / TypeScript frontends and paper-trading integrations (Alpaca, Polymarket) using Domain-Driven Design (DDD) and hexagonal ports-and-adapters."
   ]
+  stack = ["Go", "Python", "Claude API & Bedrock", "LangGraph", "MCP Server", "RAG (pgvector)", "gRPC / Protobuf", "Next.js / TypeScript", "QLoRA / vLLM", "Docker"]
+  link = "https://github.com/Javlopez"
+
+[[project]]
+  title = "Rook — Cloud-Native Storage Operator for Kubernetes"
+  subtitle = "Upstream Open-Source Contributor · CNCF Graduated Project"
+  text = [
+    "Active open-source contributor to Rook, the production-grade Kubernetes storage operator written in Go that turns distributed storage systems into self-managing, self-scaling, and self-healing cloud-native services.",
+    "Contributed core operator features in Go, Kubernetes Custom Resource Definitions (CRDs), Helm chart improvements, documentation, and automated unit test suites to strengthen Ceph integration reliability across Kubernetes clusters."
+  ]
+  stack = ["Go (Golang)", "Kubernetes APIs", "Ceph", "Helm", "CRDs", "Open Source"]
   link = "https://github.com/rook/rook"
 
+[[project]]
+  title = "Genesis — Distributed Ceph Cluster Management Control Plane"
+  subtitle = "Lead Architect & Developer at Koor Technologies"
+  text = [
+    "Architected and led development of Genesis, an internal self-service control plane for comprehensive Ceph storage cluster management across hybrid and multi-cloud environments.",
+    "Designed the modular backend architecture, roadmap, and gRPC API layer in Go, seamlessly integrating with Kubernetes, KubeOne, and Hetzner Cloud to automate storage provisioning, state synchronization, and cluster health monitoring."
+  ]
+  stack = ["Go (Golang)", "gRPC", "Kubernetes", "Ceph", "KubeOne", "Hetzner Cloud"]
+  link = "https://github.com/Javlopez"
 
 [[project]]
-  title = "Ceph contributor"
+  title = "Ceph — Distributed Storage Telemetry & Observability"
+  subtitle = "Upstream Open-Source Contributor"
   text = [
-   "Ceph storage contributor, helping to improve grafana dashboards",
+    "Contributed to the Ceph distributed object, block, and file storage project, building and optimizing Grafana observability dashboards and Prometheus telemetry metrics for deep cluster health insights and latency profiling."
   ]
+  stack = ["Ceph", "Grafana", "Prometheus", "Observability"]
   link = "https://ceph.io/en/"

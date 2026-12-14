@@ -1,222 +1,285 @@
+title = "Professional Experience & Impact"
+
+[[company]]
+  name = "Attention"
+  role = "DevOps & Platform Engineer"
+  date = "Feb 2026 - Present"
+  text = [
+    "Own end-to-end platform and infrastructure delivery as code in Pulumi (TypeScript & Go) across 8 repositories and ~200 pull requests, using Claude Code daily for agentic IaC automation and incident triage.",
+    "Led the company-wide EKS 1.30 → 1.34 upgrade and zero-downtime migrations across dev, staging, and multi-region US/EU production clusters, hardening resilience with PodDisruptionBudgets, Karpenter drift budgets, managed addons, and VPC CNI custom networking to eliminate per-node IP exhaustion.",
+    "Drove a continuous FinOps program delivering a +40% reduction in AWS infrastructure spend: standardized compute on Graviton/ARM64 (fleet adoption 10% → 60%), executed Compute Savings Plans and Aurora/RDS Reserved Instances, replaced HPAs with KEDA, and layered S3 Intelligent-Tiering → Glacier IR lifecycles.",
+    "Led Aurora PostgreSQL 15 → 17.9 fleet upgrades with zero-downtime Blue/Green cutovers, scaled connection pools (max_connections 5K → 10K), and tuned autovacuum on high-write tables.",
+    "Consolidated the Temporal workflow engine and offloaded its visibility to OpenSearch, eliminating database contention and CPU pressure caused by unbounded workflow event histories.",
+    "Built out the EU region (Aurora cross-region restore and Graviton scheduling fixes) and migrated the developer VM fleet from AWS to GCP with Tailscale-based access."
+  ]
+  [[company.metrics]]
+    value = "+40%"
+    label = "AWS spend reduction"
+  [[company.metrics]]
+    value = "200+"
+    label = "Infra PRs · 8 repos"
+  [[company.metrics]]
+    value = "1.34"
+    label = "EKS upgrade (from 1.30)"
+  [[company.metrics]]
+    value = "17.9"
+    label = "Aurora PostgreSQL"
+  [[company.tags]]
+    name = "Pulumi (TS & Go)"
+    url = "/tags/go/"
+  [[company.tags]]
+    name = "Kubernetes (EKS)"
+    url = "/tags/kubernetes/"
+  [[company.tags]]
+    name = "Karpenter & KEDA"
+    url = "/tags/kubernetes/"
+  [[company.tags]]
+    name = "AWS & GCP"
+    url = "/tags/aws/"
+  [[company.tags]]
+    name = "Aurora PostgreSQL"
+    url = "/tags/sql/"
+  [[company.tags]]
+    name = "Temporal & OpenSearch"
+    url = "/tags/cloud/"
+  [[company.tags]]
+    name = "Go"
+    url = "/tags/go/"
+  [[company.tags]]
+    name = "Claude Code"
+    url = "/tags/automate/"
+  [[company.tags]]
+    name = "FinOps"
+    url = "/tags/aws/"
+  [[company.tags]]
+    name = "IAM / SSO (OIDC)"
+    url = "/tags/security/"
+  [[company.tags]]
+    name = "Vanta (HIPAA/SOC2)"
+    url = "/tags/security/"
 
 [[company]]
   name = "Airvet"
-  role = "Software Engineer"
-  date = "2021 - Current"
+  role = "Senior Software Engineer (Go / Platform)"
+  date = "Mar 2021 - Jan 2026"
   text = [
-      "With my extensive experience, I excel in resolving errors and monitoring systems, leveraging tools like Datadog I've led successful language migrations, transitioning Python-based REST APIs to Go, while continuously adding new features in. ",
-      "My expertise extends to designing and implementing configuration patterns, refactoring workers and database interactions for efficiency. I’m committed to defining best practices for development and deployment, and I ensure effective management of dependency injection through well-crafted patterns. ",
-      "Additionally, I specialize in building high-performance GRPC APIs to meet demanding requirements"
+    "Contributed to critical Python-to-Go migration initiatives that improved system performance by 40% and reduced memory consumption by 60%, directly enhancing platform scalability for real-time veterinary telemedicine consultations and digital prescriptions.",
+    "Architected and developed high-performance REST and gRPC APIs in Golang serving 1M+ daily requests, implementing Clean Architecture patterns, dependency injection containers, database seeders, and structured middleware that cut response times by 35% and raised test coverage to 80%.",
+    "Established comprehensive observability using Datadog and Prometheus (custom dashboards, SLOs, and alerting) that reduced MTTR by 60%, and managed end-to-end CI/CD pipelines with GitHub Actions and ArgoCD that reduced deployment lead time from hours to minutes and cut production incidents by 50%."
   ]
   [[company.tags]]
-  name = "Go"
-  url = "/tags/go/"
-
+    name = "Go"
+    url = "/tags/go/"
   [[company.tags]]
     name = "Python"
     url = "/tags/python/"
-
   [[company.tags]]
-    name = "APIS"
+    name = "gRPC & REST APIs"
     url = "/tags/apis/"
+  [[company.tags]]
+    name = "Kubernetes (EKS)"
+    url = "/tags/kubernetes/"
+  [[company.tags]]
+    name = "ArgoCD"
+    url = "/tags/cd-cd/"
+  [[company.tags]]
+    name = "PostgreSQL & Redis"
+    url = "/tags/sql/"
+  [[company.tags]]
+    name = "Datadog"
+    url = "/tags/cloud/"
 
 [[company]]
-  name = "Koor Inc"
-  date = "2023 - 2024 (project)"
-  role = "Cloud Storage Engineer"
+  name = "Koor Technologies"
+  role = "Cloud Storage Engineer (Distributed Systems)"
+  date = "Mar 2023 - Mar 2024"
   text = [
-    "My time at Koor was highly engaging, allowing me to work on the company's projects while continuously contributing to Rook, an open-source initiative for utilizing Ceph in Kubernetes. I actively addressed issues and enhanced features for Rook, focusing on documentation, Helm charts, core features, and tests. I leveraged the Ceph API to monitor the status of Ceph clusters and developed GRPC APIs to facilitate smooth operations. My work also included utilizing the Kubernetes API for effective cluster monitoring. Additionally, I played a key role in the planning and development of Genesis, a Koor tool for managing Ceph clusters. This involved designing the API, planning the roadmap, and integrating with Kubernetes, KubeOne, and Hetzner Cloud",
+    "Contributed upstream to the open-source Rook project (github.com/rook/rook) and Ceph, enhancing Kubernetes storage operators in Go, Custom Resource Definitions (CRDs), Helm charts, documentation, unit tests, and Grafana observability dashboards.",
+    "Architected and led development of Genesis, an internal control-plane and self-service platform for comprehensive Ceph cluster management, designing the modular backend architecture and gRPC API layer from conception to deployment.",
+    "Integrated Genesis across heterogeneous environments including Kubernetes, KubeOne, and Hetzner Cloud via gRPC, and delivered automated GitOps workflows with Flux CD."
   ]
-
   [[company.tags]]
-  name = "Go"
-  url = "/tags/go/"
-
+    name = "Go"
+    url = "/tags/go/"
   [[company.tags]]
     name = "Kubernetes"
     url = "/tags/kubernetes/"
-
   [[company.tags]]
-    name = "APIS"
+    name = "Rook & Ceph"
+    url = "/tags/cloud/"
+  [[company.tags]]
+    name = "gRPC"
     url = "/tags/apis/"
+  [[company.tags]]
+    name = "Helm & Flux CD"
+    url = "/tags/cd-cd/"
+  [[company.tags]]
+    name = "Grafana"
+    url = "/tags/cloud/"
 
 [[company]]
   name = "Within3"
-  role = "Python Engineer"
-  date = "2021 - 2022"
+  role = "Python Software Engineer"
+  date = "Oct 2021 - Jan 2022"
   text = [
-    "I've developed a range of Python-based microservices to seamlessly integrate custom Natural Language Processing (NLP) libraries with the frontend. This was primarily accomplished using Python and Flask, with one service implemented in TypeScript for enhanced functionality.",
+    "Developed and deployed a scalable microservices architecture to seamlessly integrate custom Natural Language Processing (NLP) libraries with frontend systems, enabling advanced text analysis and sentiment extraction for healthcare and life-sciences applications.",
+    "Implemented high-throughput backend services primarily using Python, Flask, and Docker, with strategic use of TypeScript for critical service integrations."
   ]
-    [[company.tags]]
-  name = "Python"
-  url = "/tags/python/"
-
+  [[company.tags]]
+    name = "Python"
+    url = "/tags/python/"
+  [[company.tags]]
+    name = "NLP"
+    url = "/tags/python/"
   [[company.tags]]
     name = "Microservices"
     url = "/tags/microservices/"
-
   [[company.tags]]
-    name = "APIS"
+    name = "Docker"
+    url = "/tags/docker/"
+  [[company.tags]]
+    name = "REST APIs"
     url = "/tags/apis/"
 
 [[company]]
-  name = "Siclo"
-  role = "Head Engineer (Hands On)"
-  date = "2018 - 2021"
+  name = "Síclo"
+  role = "Head of Engineering (Hands-On)"
+  date = "Sep 2018 - Mar 2021"
   text = [
-    "In my role as Head of Engineering at Siclo, I led a team of 20 engineers, taking charge of multiple aspects critical to the success of the engineering department. One of my primary initiatives was spearheading the adoption of Scrum methodologies, which significantly streamlined task management. By fostering collaboration, promoting transparency, and encouraging iterative progress, the team was able to achieve more efficient and organized workflows.",
-
-    "I also placed a strong emphasis on Continuous Integration (CI), implementing robust pipelines that automated critical processes. This approach not only accelerated development cycles but also improved code quality, allowing the team to maintain high standards throughout the development lifecycle.",
-
-    "A key achievement was orchestrating the transition to containerized environments using Docker and Kubernetes. This shift resulted in notable improvements in resource utilization, scalability, and deployment efficiency, positioning the team to better handle increased demand and complexity in our infrastructure.",
-
-    "Lastly, I prioritized system reliability by establishing meticulous monitoring protocols and implementing fault-tolerance measures. These proactive strategies ensured the early identification and mitigation of potential bottlenecks or vulnerabilities, reinforcing the stability and performance of our systems.",
+    "Built and guided a 20-person engineering organization from the ground up across multiple backend, mobile, and platform squads, establishing engineering culture, hiring processes, and Scrum workflows while maintaining 60%+ hands-on development in Go, Python, and Node.js.",
+    "Spearheaded cloud modernization on AWS and orchestrated containerization with Docker and Kubernetes (KOPS), improving compute resource utilization by 45% and establishing automated CI/CD pipelines via Jenkins.",
+    "Engineered high-volume transactional reservation and payment checkout workflows with strict idempotency, rate limiting, and ELK stack observability to ensure 99.9% availability during peak booking spikes."
   ]
-
-   [[company.tags]]
+  [[company.tags]]
+    name = "Go"
+    url = "/tags/go/"
+  [[company.tags]]
+    name = "Python"
+    url = "/tags/python/"
+  [[company.tags]]
     name = "Kubernetes"
-    url = "/tags/kubernetes/"  
-
-    [[company.tags]]
-    name = "Cloud"
-    url = "/tags/cloud/" 
-
-        [[company.tags]]
+    url = "/tags/kubernetes/"
+  [[company.tags]]
     name = "AWS"
-    url = "/tags/aws/"  
-
-    [[company.tags]]
+    url = "/tags/aws/"
+  [[company.tags]]
     name = "Leadership"
-    url = "/tags/leadership/"  
-
-    [[company.tags]]
-  name = "Python"
-  url = "/tags/python/"
-
+    url = "/tags/leadership/"
   [[company.tags]]
     name = "Microservices"
     url = "/tags/microservices/"
-
   [[company.tags]]
-    name = "APIS"
-    url = "/tags/apis/"    
-  
-
-[[company]]
-  name = "GFI/Kerio"
-  role = "Software Architect (Hands On)"
-  date = "2017 - 2018"
-  text = [
-    "As an individual Architect at Kerio Updates, I played a pivotal role in the evolution of our platform. One of my primary responsibilities was leading the transition from PHP to Python, a migration effort that significantly enhanced the platform's robustness and scalability, laying the foundation for future growth.",
-
-    "In addition to migration, I was deeply involved in maintaining and optimizing legacy code. By diligently addressing bugs and implementing necessary code cleanups, I ensured the platform's stability, making it more resilient and easier to manage over time.",
-
-    "Another key focus was on performance optimization. I introduced various performance-enhancing measures, which resulted in a more efficient and responsive platform, improving the overall user experience and operational efficiency",
-  ]
-
-   [[company.tags]]
-  name = "PHP"
-  url = "/tags/php/"
-
-    [[company.tags]]
-  name = "Python"
-  url = "/tags/python/"
-
-  [[company.tags]]
-    name = "Microservices"
-    url = "/tags/microservices/"
-
-  [[company.tags]]
-    name = "APIS"
+    name = "GraphQL & REST"
     url = "/tags/apis/"
 
-
- 
 [[company]]
-  name = "Aurea - Lyris"
-  role = "Software Architect (Hands On)"
-  date = "2015 - 2017"
+  name = "GFI Software / Kerio"
+  role = "Chief Software Architect (Hands-On)"
+  date = "Jul 2017 - Aug 2018"
   text = [
-    "As Technical Lead and individual contributor on the EmailLabs project, I played a key role in improving the overall quality and security of the platform.",
-    "I systematically elevated code quality through refactoring, cleanup, and the development of custom private packages to enhance tool abstraction. I introduced Test-Driven Development (TDD) practices, resulting in a more robust and reliable codebase. ",
-    "Additionally, I conducted comprehensive security audits, addressing vulnerabilities to ensure a secure application environment. I also implemented Docker for efficient deployment and oversaw AWS account management to maintain seamless operational performance.",
+    "Led platform evolution to address critical scalability and maintainability challenges on Kerio Updates, driving a successful migration from legacy PHP to Python microservices that enhanced robustness and eliminated technical debt.",
+    "Implemented targeted database and application performance optimizations, and streamlined build and deployment workflows using Docker, Amazon ECR, and AWS."
   ]
+  [[company.tags]]
+    name = "Python"
+    url = "/tags/python/"
+  [[company.tags]]
+    name = "PHP"
+    url = "/tags/php/"
+  [[company.tags]]
+    name = "Docker & AWS"
+    url = "/tags/aws/"
+  [[company.tags]]
+    name = "Microservices"
+    url = "/tags/microservices/"
+  [[company.tags]]
+    name = "Architecture"
+    url = "/tags/architecture/"
 
-   [[company.tags]]
-  name = "PHP"
-  url = "/tags/php/"
-
-    [[company.tags]]
-  name = "architecture"
-  url = "/tags/architecture/"
-
+[[company]]
+  name = "Aurea / Lyris"
+  role = "Chief Software Architect (Hands-On)"
+  date = "Oct 2015 - Jun 2017"
+  text = [
+    "Served as hands-on Technical Lead and Architect for the EmailLabs enterprise communications platform, elevating code quality through systematic refactoring, custom private packages, and Test-Driven Development (TDD).",
+    "Conducted comprehensive security audits, remediated application vulnerabilities, and optimized high-performance database operations processing billions of records to drastically reduce query latency."
+  ]
+  [[company.tags]]
+    name = "Architecture"
+    url = "/tags/architecture/"
   [[company.tags]]
     name = "Security"
-    url = "/tags/security/" 
-
-   [[company.tags]]
-    name = "SQL"
-    url = "/tags/sql/" 
-
+    url = "/tags/security/"
+  [[company.tags]]
+    name = "SQL Optimization"
+    url = "/tags/sql/"
+  [[company.tags]]
+    name = "Docker & AWS"
+    url = "/tags/aws/"
+  [[company.tags]]
+    name = "PHP & Java"
+    url = "/tags/php/"
 
 [[company]]
   name = "ClickBus"
-  role = "Chief Technology Officer (Hands On)"
-  date = "2014 - 2015"
+  role = "Chief Technology Officer (Hands-On)"
+  date = "Dec 2014 - Aug 2015"
   text = [
-    "As an individual contributor and leader at Clickbus Mexico, I played a pivotal role in enhancing their technological processes. This involved:",
-    "Spearheading the adoption of the Scrum framework for more efficient project management.",
-"Coordinating seamless releases and deployments to optimize operational workflow.",
-"Managing infrastructure for heightened reliability and performance.",
-"Planning and orchestrating various IT projects to ensure successful execution."
+    "Combined hands-on technical contributions with strategic CTO leadership for ClickBus Mexico, implementing Scrum methodologies, automating release pipelines, and managing cloud infrastructure for high reliability and performance."
   ]
-
-   [[company.tags]]
-  name = "PHP"
-  url = "/tags/php/"
-
-    [[company.tags]]
-  name = "architecture"
-  url = "/tags/architecture/"
-
   [[company.tags]]
     name = "Leadership"
-    url = "/tags/leadership/" 
+    url = "/tags/leadership/"
+  [[company.tags]]
+    name = "Architecture"
+    url = "/tags/architecture/"
+  [[company.tags]]
+    name = "CI/CD"
+    url = "/tags/cd-cd/"
+  [[company.tags]]
+    name = "AWS & Docker"
+    url = "/tags/aws/"
 
-   [[company.tags]]
+[[company]]
+  name = "SchoolControl"
+  role = "Head of Development (Hands-On)"
+  date = "Aug 2014 - Dec 2014"
+  text = [
+    "Led the engineering team through a full migration to Amazon AWS, eliminating key workflow bottlenecks, optimizing database queries, and establishing continuous delivery best practices."
+  ]
+  [[company.tags]]
+    name = "AWS"
+    url = "/tags/aws/"
+  [[company.tags]]
+    name = "Leadership"
+    url = "/tags/leadership/"
+  [[company.tags]]
+    name = "CI/CD"
+    url = "/tags/cd-cd/"
+  [[company.tags]]
     name = "SQL"
-    url = "/tags/sql/" 
+    url = "/tags/sql/"
 
-    [[company.tags]]
-    name = "CI-CD"
-    url = "/tags/cd-cd/"   
-
-
-  [[company]]
+[[company]]
   name = "Linio"
   role = "Sr. Software Developer & Team Leader"
-  date = "2012 - 2014"
+  date = "Aug 2012 - Dec 2014"
   text = [
-    "I began my journey at Linio as a Senior Developer, contributing significantly to the early stages of development. I played a key role in adding new features, training new developers, and automating critical processes.",
-    "After a year of exemplary work, I was promoted to the position of Team Leader. In this capacity, I took charge of various teams, focusing on backend improvement. My responsibilities included conducting code reviews, leading technical process planning, and adeptly resolving complex challenges and blockers for both the team and project management and quality assurance teams."
+    "Joined as Senior Developer during the e-commerce platform's rapid growth phase and earned promotion to Team Leader after one year, overseeing multiple backend engineering squads across development, PM, and QA.",
+    "Conducted rigorous code reviews, guided technical strategy, mentored developers, and built high-availability backend features using PHP, MySQL, Solr, Memcache, and AWS."
   ]
-
-   [[company.tags]]
-  name = "PHP"
-  url = "/tags/php/"
-
-    [[company.tags]]
-  name = "architecture"
-  url = "/tags/architecture/"
-
   [[company.tags]]
     name = "Leadership"
-    url = "/tags/leadership/" 
-
-   [[company.tags]]
+    url = "/tags/leadership/"
+  [[company.tags]]
+    name = "Architecture"
+    url = "/tags/architecture/"
+  [[company.tags]]
+    name = "PHP"
+    url = "/tags/php/"
+  [[company.tags]]
     name = "SQL"
-    url = "/tags/sql/" 
-
-    [[company.tags]]
-    name = "CI-CD"
-    url = "/tags/cd-cd/"     
+    url = "/tags/sql/"
+  [[company.tags]]
+    name = "CI/CD"
+    url = "/tags/cd-cd/"

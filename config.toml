@@ -1,24 +1,36 @@
 baseURL = 'https://devjlopez.com/'
 
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
 languageCode = 'en-us'
-title        = 'DevJlopez'
+title        = 'Javier Lopez | Senior Software, AI Platform & DevOps Engineer'
 
 googleAnalytics = 'G-D6MRVVBDW7'
 
 builddrafts = true 
 
+[languages]
+  [languages.en]
+    languageName = 'English'
+    languageCode = 'en-us'
+    weight       = 1
+    title        = 'Javier Lopez | Senior Software, AI Platform & DevOps Engineer'
+  [languages.es]
+    languageName = 'Español'
+    languageCode = 'es-mx'
+    weight       = 2
+    title        = 'Javier Lopez | Ingeniero Senior de Software, Cloud e IA'
+
 [params]
   favicon     = "img/devjlopez-favicon-color.png"
-  description = "Learning great things by doing"
-  keywords    = "Javier, DevJlopez, JavLopez, Golang, PHP, Python, Kubernetes, DevOps"
+  description = "Senior Software Engineer, AI Platform & Cloud Infrastructure Specialist with 15+ years building distributed systems in Go & Python, Kubernetes (EKS), Pulumi IaC, and multi-agent LLM platforms."
+  keywords    = "Javier Lopez, DevJlopez, JavLopez, Golang, Go, Python, TypeScript, Kubernetes, EKS, Karpenter, KEDA, Pulumi, AWS, GCP, DevOps, Platform Engineering, AI Platform, Claude Code, LangGraph, MCP, RAG, pgvector, Rook, Ceph"
 
-  ogLocale = "es_MX"
-  themeColor = "#5540af"
+  ogLocale = "en_US"
+  themeColor = "#0f6e68"
   siteName = "DevJlopez"
   ogImage = "assets/img/social.jpg"
   twitterHandle = "@devjlopez"
 
-
-
   [params.author]
-    name = 'Dev Javier Lopez'
+    name = 'Javier Lopez Lopez'

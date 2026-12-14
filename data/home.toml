@@ -18,9 +18,9 @@
   enabled = true
   weight  = 4
 
-
 [[section]]
   id      = "projects"
   enabled = true
   weight  = 5
+
 

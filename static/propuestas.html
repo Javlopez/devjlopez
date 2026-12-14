@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devjlopez.com — 5 Propuestas Estilo Muvico (Creative Agency & Portfolio)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <style>
+    [x-cloak] { display: none !important; }
+    body { font-family: 'Poppins', sans-serif; }
+    .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Muvico Rotated Capsule Blob */
+    .muvico-capsule {
+      position: absolute;
+      width: 520px;
+      height: 310px;
+      border-radius: 18rem;
+      transform: translate(-50%, -50%) rotate(135deg);
+      left: 50%;
+      top: 50%;
+      z-index: 0;
+    }
+
+    /* Brush Stroke Mask Effect for Portrait */
+    .brush-frame {
+      border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Floating Animation for Muvico Stat Badges */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-badge-1 { animation: floatSlow 4.5s ease-in-out infinite; }
+    .float-badge-2 { animation: floatSlow 5.5s ease-in-out 1s infinite; }
+
+    /* Hexagon SVG Wrapper */
+    .hex-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hex-wrap svg.hex-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(30deg);
+      transition: transform 0.5s ease, fill 0.5s ease;
+    }
+    .group:hover .hex-wrap svg.hex-bg {
+      transform: rotate(60deg) scale(1.08);
+    }
+  </style>
+</head>
+<body x-data="{ 
+  tab: 1,
+  filter: 'all',
+  roles: ['Javier Lopez', 'Cloud Platform Architect', 'Senior Go Engineer', 'AI & Agentic Builder', 'DevOps & SRE Lead'],
+  roleIdx: 0,
+  displayText: 'Javier Lopez',
+  init() {
+    setInterval(() => {
+      this.roleIdx = (this.roleIdx + 1) % this.roles.length;
+      this.displayText = this.roles[this.roleIdx];
+    }, 2400);
+  }
+}" class="antialiased bg-white text-slate-900">
+
+  <!-- ======================================================================= -->
+  <!-- TOP STICKY SELECTOR FOR THE 5 MUVICO-INSPIRED PROPOSALS                 -->
+  <!-- ======================================================================= -->
+  <div class="fixed top-0 inset-x-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
+        <span class="text-xs font-semibold tracking-wide uppercase text-orange-400">5 Propuestas Estilo Muvico:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button @click="tab = 1" :class="tab === 1 ? 'bg-[#ff5714] text-white shadow-lg shadow-orange-500/30 font-bold' : 'bg-slate-800 text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
+          <span>1. Muvico Original Sunset</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/20">Clon Directo</span>
+        </button>
+        <button @click="tab = 2" :class="tab === 2 ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 font-bold' : 'bg-slate-800 text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
+          <span>2. Muvico Royal Indigo</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/20">Hero + Video Banner</span>
+        </button>
+        <button @click="tab = 3" :class="tab === 3 ? 'bg-teal-600 text-white shadow-lg shadow-teal-500/30 font-bold' : 'bg-slate-800 text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
+          <span>3. Muvico Emerald Wave</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/20">Photo Curve + Hexagons</span>
+        </button>
+        <button @click="tab = 4" :class="tab === 4 ? 'bg-orange-500 text-slate-950 shadow-lg shadow-orange-500/30 font-bold' : 'bg-slate-800 text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
+          <span>4. Muvico Midnight Neon</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/20">Dark Muvico</span>
+        </button>
+        <button @click="tab = 5" :class="tab === 5 ? 'bg-rose-600 text-white shadow-lg shadow-rose-500/30 font-bold' : 'bg-slate-800 text-slate-300 hover:text-white'" class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5">
+          <span>5. Muvico Creative Studio</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-black/20">Coral & Purple</span>
+        </button>
+      </div>
+      <a href="/" class="text-xs font-medium text-orange-400 hover:underline flex items-center gap-1">
+        <i class="bx bx-left-arrow-alt text-base"></i> Ir a Home Principal
+      </a>
+    </div>
+  </div>
+
+  <div class="pt-12">
+
+    <!-- =================================================================== -->
+    <!-- PROPUESTA 1: MUVICO ORIGINAL SUNSET (Exactamente como tus capturas) -->
+    <!-- =================================================================== -->
+    <div x-show="tab === 1" x-cloak class="bg-white text-slate-900">
+      
+      <!-- Muvico Sticky Navbar -->
+      <nav class="sticky top-12 z-40 bg-white/95 backdrop-blur border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <a href="#" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff5714] to-amber-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-orange-500/20">D</span>
+            <span class="text-xl font-extrabold tracking-wider text-slate-900 uppercase">DEVJLOPEZ</span>
+          </a>
+
+          <ul class="hidden md:flex items-center gap-8 text-[15px] font-medium text-slate-700">
+            <li><a href="#m1-hero" class="text-[#ff5714] font-semibold">Home</a></li>
+            <li><a href="#m1-about" class="hover:text-[#ff5714] transition">About Me</a></li>
+            <li><a href="#m1-services" class="hover:text-[#ff5714] transition">Services</a></li>
+            <li><a href="#m1-experience" class="hover:text-[#ff5714] transition">Experience</a></li>
+            <li><a href="#m1-portfolio" class="hover:text-[#ff5714] transition">Portfolio</a></li>
+            <li><a href="/posts" class="hover:text-[#ff5714] transition">Blog</a></li>
+          </ul>
+
+          <!-- Muvico Orange Social Buttons + CV -->
+          <div class="flex items-center gap-2">
+            <a href="https://www.linkedin.com/in/devjlopez/" target="_blank" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white shadow-md shadow-orange-500/25 transition">
+              <i class="bx bxl-linkedin text-lg"></i>
+            </a>
+            <a href="https://github.com/Javlopez" target="_blank" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white shadow-md shadow-orange-500/25 transition">
+              <i class="bx bxl-github text-lg"></i>
+            </a>
+            <a href="mailto:sjavierlopez@gmail.com" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white shadow-md shadow-orange-500/25 transition">
+              <i class="bx bx-envelope text-lg"></i>
+            </a>
+            <a href="/files/Javier_Lopez_Lopez.pdf" target="_blank" class="hidden sm:inline-flex ml-1 py-2 px-4 rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white text-xs font-semibold shadow-md shadow-orange-500/25 transition">
+              Get my CV
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- MUVICO HERO 1: Giant Rotated Orange Capsule + Portrait + Floating Stat Cards -->
+      <section id="m1-hero" class="relative overflow-hidden py-20 lg:py-28 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid md:grid-cols-2 grid-cols-1 items-center gap-12">
+            <!-- Left Text -->
+            <div class="relative z-10">
+              <h5 class="font-semibold text-[20px] text-slate-800">
+                Hi, I'm <span class="text-[#ff5714] underline decoration-2 underline-offset-4" x-text="displayText">Javier Lopez</span>
+              </h5>
+
+              <h1 class="md:text-5xl md:leading-[1.18] text-4xl leading-tight font-bold text-slate-900 mt-4">
+                Senior Software, <br />
+                Cloud & <span class="text-[#ff5714]">AI Platform</span> <br />
+                Engineer
+              </h1>
+
+              <p class="text-slate-500 text-[17px] leading-relaxed max-w-xl mt-5">
+                With 15+ years building distributed microservices in <strong>Go & Python</strong>, scaling <strong>Kubernetes (EKS)</strong> with Pulumi IaC, and shipping multi-agent LLM applications with <strong>Claude Code, LangGraph, MCP & RAG</strong>.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a href="#m1-portfolio" class="py-3 px-6 inline-flex items-center font-medium text-[15px] bg-[#ff5714] hover:bg-[#e0480b] text-white rounded-xl shadow-lg shadow-orange-500/30 transition">
+                  Explore Work <i class="bx bx-right-arrow-alt text-xl ml-1.5"></i>
+                </a>
+                <a href="/files/Javier_Lopez_Lopez.pdf" target="_blank" class="py-3 px-6 inline-flex items-center font-medium text-[15px] bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl shadow-sm transition">
+                  Download CV <i class="bx bxs-download text-lg ml-1.5 text-[#ff5714]"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Graphic: Muvico Orange Rotated Capsule + Brush Portrait + 3 Floating Cards -->
+            <div class="relative flex items-center justify-center py-8">
+              <!-- Giant Rotated Orange Capsule -->
+              <div class="muvico-capsule bg-gradient-to-tr from-[#ff5714] to-[#ff7a45] shadow-2xl shadow-orange-500/40"></div>
+              <!-- Brush Stroke Light Backdrop -->
+              <div class="absolute w-80 h-80 sm:w-96 sm:h-96 bg-slate-200/90 rounded-[40%_60%_60%_40%/40%_50%_50%_60%] rotate-12 z-0"></div>
+
+              <!-- Main Portrait -->
+              <div class="relative z-10">
+                <img src="/img/picture.jpeg" onerror="this.src='/img/picture_hu8061448341625059296.jpeg'" class="w-72 h-72 sm:w-88 sm:h-88 object-cover brush-frame border-8 border-white" alt="Javier Lopez" />
+
+                <!-- Floating Card 1 (Bottom Left - like Muvico '125+ Project Completed') -->
+                <div class="float-badge-1 absolute -bottom-6 -left-6 sm:-left-12 p-4 rounded-2xl shadow-xl bg-white border border-slate-100 w-48 text-center">
+                  <span class="text-3xl font-extrabold text-slate-900">200<span class="text-[#ff5714]">+</span></span>
+                  <h6 class="text-xs font-medium text-slate-400 mt-1">Pulumi IaC PRs & Deploys</h6>
+                </div>
+
+                <!-- Floating Card 2 (Top Right - like Muvico 'Web Designer / 7+ Years') -->
+                <div class="float-badge-2 absolute -top-4 -right-4 sm:-right-10 p-4 rounded-2xl shadow-xl bg-white border border-slate-100 w-48 text-center">
+                  <h6 class="font-bold text-slate-900 text-sm">Staff & Tech Lead</h6>
+                  <h6 class="text-xs text-[#ff5714] font-semibold mt-1">15+ Years Experience</h6>
+                </div>
+
+                <!-- Floating Card 3 (Bottom Right - AWS Cost Savings) -->
+                <div class="float-badge-1 absolute bottom-6 -right-4 sm:-right-12 px-4 py-3 rounded-2xl shadow-xl bg-slate-900 text-white w-44 text-center">
+                  <span class="text-2xl font-extrabold text-amber-400">+40%</span>
+                  <h6 class="text-[11px] text-slate-300 mt-0.5">AWS Cost Reduction</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUVICO SERVICES BANNER + CURVED SVG WAVE + 6 HEXAGON CARDS (Como tu 1ra captura) -->
+      <section id="m1-services" class="relative">
+        <!-- Dark Photographic Header Banner with Curved Bottom Wave -->
+        <div class="relative py-24 lg:py-32 bg-[url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center">
+          <div class="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/85 to-slate-950/95"></div>
+          <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+            <span class="text-xs uppercase tracking-[2px] text-[#ff5714] font-semibold">What I Do</span>
+            <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Engineering Expertise & Services</h2>
+            <p class="text-slate-300 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+              End-to-end ownership from high-concurrency Go microservices and Kubernetes platforms to multi-agent AI architectures.
+            </p>
+            <div class="mt-6 text-xs text-white/60">
+              <span>DevJlopez</span> <i class="bx bx-chevron-right align-middle mx-1"></i> <span class="text-white font-medium">Core Pillars</span>
+            </div>
+          </div>
+          <!-- Muvico Curved SVG Wave Divider -->
+          <div class="absolute -bottom-px inset-x-0 overflow-hidden text-white">
+            <svg class="w-full h-auto scale-[2.0] origin-top" viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 6 Hexagon Feature Cards (Exact Muvico Services Layout) -->
+        <div class="max-w-6xl mx-auto px-6 py-20">
+          <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-x-8 gap-y-14">
+            <!-- Hex 1 -->
+            <div class="group text-center px-4">
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <i class="bx bxl-go-lang text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">Go & Distributed Systems</h3>
+              <p class="text-slate-400 text-[15px] mt-3 leading-relaxed">
+                High-throughput REST & gRPC APIs serving 1M+ daily requests with Clean Architecture, DDD, and Python-to-Go migrations (+40% speed, -60% RAM).
+              </p>
+            </div>
+
+            <!-- Hex 2 -->
+            <div class="group text-center px-4">
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <i class="bx bxl-kubernetes text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">Kubernetes (EKS) & Storage</h3>
+              <p class="text-slate-400 text-[15px] mt-3 leading-relaxed">
+                Led company-wide EKS 1.30 → 1.34 upgrades, Karpenter node provisioning, KEDA autoscaling, VPC CNI custom networking, and CNCF Rook-Ceph.
+              </p>
+            </div>
+
+            <!-- Hex 3 -->
+            <div class="group text-center px-4">
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <i class="bx bx-bot text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">Agentic AI & LLM Platforms</h3>
+              <p class="text-slate-400 text-[15px] mt-3 leading-relaxed">
+                Multi-agent LangGraph committees (Haiku → Sonnet → Opus), Amazon Bedrock, custom MCP servers in Go, pgvector RAG, and Claude Code automation.
+              </p>
+            </div>
+
+            <!-- Hex 4 -->
+            <div class="group text-center px-4">
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <i class="bx bx-cloud text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">Pulumi IaC & Cloud FinOps</h3>
+              <p class="text-slate-400 text-[15px] mt-3 leading-relaxed">
+                200+ infrastructure PRs in TypeScript & Go across AWS and GCP. Drove +40% AWS cost savings via Graviton m8g standardization & Savings Plans.
+              </p>
+            </div>
+
+            <!-- Hex 5 -->
+            <div class="group text-center px-4">
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <i class="bx bx-data text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">Aurora PostgreSQL & SRE</h3>
+              <p class="text-slate-400 text-[15px] mt-3 leading-relaxed">
+                Zero-downtime Aurora 17.9 Blue/Green upgrades, Temporal + OpenSearch visibility offload, and tuning Go services from 91%→43% CPU & 135K→26K IOPS.
+              </p>
+            </div>
+
+            <!-- Hex 6 -->
+            <div class="group text-center px-4">
+              <div class="hex-wrap">
+                <svg class="hex-bg fill-[#ff5714]/10 group-hover:fill-[#ff5714]/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <i class="bx bx-shield-quarter text-4xl text-[#ff5714] relative z-10"></i>
+              </div>
+              <h3 class="mt-6 text-xl font-semibold text-slate-900 group-hover:text-[#ff5714] transition">Leadership, DevEx & Security</h3>
+              <p class="text-slate-400 text-[15px] mt-3 leading-relaxed">
+                Built & led a 20-person engineering team. GitHub Actions & ArgoCD pipelines cutting deploys to minutes, OIDC/SSO, and Vanta HIPAA/SOC2 compliance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUVICO ABOUT + PROGRESS BARS SECTION -->
+      <section id="m1-about" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="grid md:grid-cols-12 grid-cols-1 items-center gap-12">
+            <!-- Left Overlapping Images + Metric Play Badge -->
+            <div class="md:col-span-5 relative">
+              <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-900 p-6 text-white">
+                <span class="text-xs font-mono-code text-[#ff5714] uppercase">Production Telemetry</span>
+                <h4 class="text-xl font-bold mt-1">Attention Platform Impact</h4>
+                <div class="mt-4 space-y-3 text-xs">
+                  <div class="p-3 rounded-xl bg-slate-800/90 flex justify-between">
+                    <span>meta-ops (Pulumi TS)</span>
+                    <span class="text-[#ff5714] font-bold">115 PRs</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-800/90 flex justify-between">
+                    <span>ops (Kubernetes / Services)</span>
+                    <span class="text-amber-400 font-bold">34 PRs</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-800/90 flex justify-between">
+                    <span>iam-ops (Go / OIDC / SSO)</span>
+                    <span class="text-emerald-400 font-bold">26 PRs</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-800/90 flex justify-between">
+                    <span>streamer & data-works</span>
+                    <span class="text-sky-400 font-bold">16 PRs</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Muvico Skill Progress Bars -->
+            <div class="md:col-span-7">
+              <h6 class="text-[#ff5714] text-sm font-semibold uppercase tracking-wider mb-2">About My Stack</h6>
+              <h3 class="text-3xl font-bold text-slate-900 mb-4">Hands-On Architecture <br />& Measurable Impact</h3>
+              <p class="text-slate-500 text-[15px] leading-relaxed mb-6">
+                From architecting low-latency Go backend services and leading 20-person teams to owning multi-region AWS/GCP Kubernetes infrastructure and building autonomous AI agent workflows.
+              </p>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-700">Go (Golang), Python & Distributed Microservices (gRPC/REST)</span>
+                    <span class="text-[#ff5714] font-bold">96%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-[#ff5714] h-2 rounded-full" style="width: 96%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-700">Kubernetes (EKS 1.34, Karpenter, KEDA, Helm, Rook-Ceph)</span>
+                    <span class="text-[#ff5714] font-bold">95%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-[#ff5714] h-2 rounded-full" style="width: 95%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-700">AWS, GCP, Pulumi IaC (TypeScript & Go) & FinOps (+40% Savings)</span>
+                    <span class="text-[#ff5714] font-bold">94%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-[#ff5714] h-2 rounded-full" style="width: 94%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-slate-700">Agentic AI (Claude Code, LangGraph, MCP, Amazon Bedrock, pgvector RAG)</span>
+                    <span class="text-[#ff5714] font-bold">90%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-[#ff5714] h-2 rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUVICO FILTERABLE PORTFOLIO & PROJECTS -->
+      <section id="m1-portfolio" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="text-center max-w-xl mx-auto mb-10">
+            <h6 class="text-[#ff5714] text-sm font-semibold uppercase tracking-wider mb-2">Portfolio & Open Source</h6>
+            <h3 class="text-3xl font-bold text-slate-900">Featured Systems & Contributions</h3>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="group relative rounded-2xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-2xl transition duration-500 p-8 bg-gradient-to-br from-white to-orange-50/40">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ff5714]/10 text-[#ff5714]">Multi-Agent AI & FinTech</span>
+              <h4 class="text-2xl font-bold text-slate-900 mt-4 group-hover:text-[#ff5714] transition">Moneycast — Multi-Agent LLM Trading Platform</h4>
+              <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                High-concurrency Go transactional core + custom MCP server paired with a Python LangGraph agent committee (Claude Haiku → Sonnet → Opus), RAG on PostgreSQL + pgvector, QLoRA fine-tuned LLM on vLLM, and 3 Next.js/TypeScript apps.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Go + gRPC</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">LangGraph</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Claude API & Bedrock</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">MCP Server</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">pgvector</span>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="group relative rounded-2xl overflow-hidden border border-slate-100 shadow-lg hover:shadow-2xl transition duration-500 p-8 bg-white">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ff5714]/10 text-[#ff5714]">CNCF Open Source</span>
+              <h4 class="text-2xl font-bold text-slate-900 mt-4 group-hover:text-[#ff5714] transition">Rook & Ceph — Cloud-Native K8s Storage</h4>
+              <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                Upstream open-source contributor to Rook (github.com/rook/rook) and Ceph. Improved Go storage operators, Kubernetes CRDs, Helm charts, unit tests, and Grafana observability dashboards.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Go (Golang)</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Kubernetes CRDs</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Ceph</span>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Helm & Grafana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PROPUESTA 2: MUVICO ROYAL INDIGO (Inspirado en Muvico Hero Two/Three) -->
+    <!-- =================================================================== -->
+    <div x-show="tab === 2" x-cloak class="bg-white text-slate-900">
+      <section class="relative py-24 lg:py-32 bg-gradient-to-b from-slate-950 via-indigo-950 to-indigo-600 text-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide uppercase">
+                Muvico Hero Three Style · Royal Indigo
+              </span>
+              <h1 class="text-4xl sm:text-6xl font-bold leading-tight mt-5">
+                Cloud Infrastructure, <br />Go Microservices & <span class="text-amber-300">Agentic AI</span>
+              </h1>
+              <p class="text-indigo-100 text-lg mt-5 max-w-2xl leading-relaxed">
+                Javier Lopez Lopez — 15+ years building high-scale systems at Attention, Airvet, Koor, and Síclo. +40% AWS cost reduction, EKS 1.34, Aurora PostgreSQL 17.9, and multi-agent LLM platforms.
+              </p>
+              <div class="mt-8 flex flex-wrap gap-4">
+                <a href="/files/Javier_Lopez_Lopez.pdf" target="_blank" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-xl transition">
+                  Download Resume (PDF)
+                </a>
+                <a href="https://github.com/Javlopez" target="_blank" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
+                  View GitHub Profile
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-5 relative flex justify-center">
+              <div class="relative">
+                <img src="/img/picture.jpeg" class="w-72 h-72 sm:w-80 sm:h-80 object-cover rounded-3xl shadow-2xl border-4 border-white/20" alt="Javier Lopez" />
+                <div class="absolute -bottom-5 -left-6 bg-white text-slate-900 p-4 rounded-2xl shadow-xl">
+                  <div class="text-2xl font-extrabold text-indigo-600">1M+ req/day</div>
+                  <div class="text-xs text-slate-500 font-medium">High-Throughput Go APIs</div>
+                </div>
+                <div class="absolute -top-5 -right-6 bg-amber-400 text-slate-950 p-4 rounded-2xl shadow-xl">
+                  <div class="text-xl font-extrabold">-60% MTTR</div>
+                  <div class="text-xs font-semibold">Datadog & Prometheus</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Curved Wave -->
+        <div class="absolute -bottom-px inset-x-0 overflow-hidden text-white">
+          <svg class="w-full h-auto scale-[2.0] origin-top" viewBox="0 0 2880 48" fill="none"><path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path></svg>
+        </div>
+      </section>
+
+      <!-- Indigo Hexagon Grid -->
+      <section class="max-w-6xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-3 gap-10">
+          <div class="group text-center p-6 rounded-2xl hover:shadow-xl transition">
+            <div class="hex-wrap">
+              <svg class="hex-bg fill-indigo-600/10 group-hover:fill-indigo-600/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <i class="bx bxl-kubernetes text-4xl text-indigo-600 relative z-10"></i>
+            </div>
+            <h4 class="text-xl font-bold mt-5">EKS 1.34 & Karpenter</h4>
+            <p class="text-slate-500 text-sm mt-2">Zero-downtime Kubernetes upgrades, KEDA autoscaling, and VPC CNI custom networking.</p>
+          </div>
+          <div class="group text-center p-6 rounded-2xl hover:shadow-xl transition">
+            <div class="hex-wrap">
+              <svg class="hex-bg fill-indigo-600/10 group-hover:fill-indigo-600/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <i class="bx bx-bot text-4xl text-indigo-600 relative z-10"></i>
+            </div>
+            <h4 class="text-xl font-bold mt-5">Moneycast AI & MCP</h4>
+            <p class="text-slate-500 text-sm mt-2">LangGraph multi-agent committees, Amazon Bedrock, custom Go MCP server, and pgvector RAG.</p>
+          </div>
+          <div class="group text-center p-6 rounded-2xl hover:shadow-xl transition">
+            <div class="hex-wrap">
+              <svg class="hex-bg fill-indigo-600/10 group-hover:fill-indigo-600/20" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <i class="bx bx-Trending-down text-4xl text-indigo-600 relative z-10"></i>
+            </div>
+            <h4 class="text-xl font-bold mt-5">+40% FinOps Savings</h4>
+            <p class="text-slate-500 text-sm mt-2">Graviton ARM64 fleet standardization (10%→60%), Savings Plans, RIs & S3 tiering.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PROPUESTA 3: MUVICO EMERALD WAVE (Teal & Emerald Executive Agency)  -->
+    <!-- =================================================================== -->
+    <div x-show="tab === 3" x-cloak class="bg-white text-slate-900">
+      <section class="relative overflow-hidden py-20 lg:py-28 bg-emerald-50/50">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-teal-600/10 text-teal-700 font-semibold text-xs uppercase tracking-wider">Muvico Emerald Edition</span>
+            <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mt-4 leading-tight">
+              Hi, I'm Javier Lopez <br />
+              <span class="text-teal-600">Cloud & AI Architect</span>
+            </h1>
+            <p class="text-slate-500 mt-4 text-[17px] leading-relaxed">
+              Combines Muvico's dynamic capsule hero and hexagon icons with the exact Emerald/Teal palette of your ATS Resume PDF.
+            </p>
+            <div class="mt-7 flex gap-4">
+              <a href="/files/Javier_Lopez_Lopez.pdf" target="_blank" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-lg shadow-teal-600/25 transition">
+                Get My CV
+              </a>
+            </div>
+          </div>
+          <div class="relative flex justify-center py-8">
+            <div class="muvico-capsule bg-gradient-to-tr from-teal-600 to-emerald-400 shadow-2xl"></div>
+            <div class="relative z-10">
+              <img src="/img/picture.jpeg" class="w-72 h-72 sm:w-80 sm:h-80 object-cover brush-frame border-8 border-white" alt="Javier Lopez" />
+              <div class="float-badge-1 absolute -bottom-5 -left-8 bg-white p-4 rounded-2xl shadow-xl text-center w-44">
+                <div class="text-2xl font-extrabold text-teal-600">+40%</div>
+                <div class="text-xs text-slate-400">AWS Cost Cut</div>
+              </div>
+              <div class="float-badge-2 absolute -top-4 -right-8 bg-white p-4 rounded-2xl shadow-xl text-center w-44">
+                <div class="text-sm font-bold text-slate-900">Aurora PG 17.9</div>
+                <div class="text-xs text-teal-600 font-semibold">Blue/Green Upgrades</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PROPUESTA 4: MUVICO MIDNIGHT NEON (Muvico Dark Mode + Orange Blob)  -->
+    <!-- =================================================================== -->
+    <div x-show="tab === 4" x-cloak class="bg-slate-900 text-white min-h-screen">
+      <section class="relative overflow-hidden py-20 lg:py-28 bg-slate-950">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h5 class="text-lg font-semibold text-slate-300">Hi, I'm <span class="text-[#ff5714]" x-text="displayText">Javier Lopez</span></h5>
+            <h1 class="text-4xl sm:text-5xl font-bold mt-3 leading-tight">
+              Muvico Dark Mode <br />
+              <span class="text-[#ff5714]">Platform & AI Portfolio</span>
+            </h1>
+            <p class="text-slate-400 mt-4 text-[17px] leading-relaxed">
+              The exact Muvico dark-mode experience (`dark:bg-slate-900`) with glowing orange capsule, floating dark cards, and glowing hexagon service blocks.
+            </p>
+            <div class="mt-8 flex gap-4">
+              <a href="/files/Javier_Lopez_Lopez.pdf" target="_blank" class="px-6 py-3 rounded-xl bg-[#ff5714] hover:bg-[#e0480b] text-white font-semibold shadow-lg shadow-orange-500/30 transition">
+                Download CV →
+              </a>
+            </div>
+          </div>
+          <div class="relative flex justify-center py-8">
+            <div class="muvico-capsule bg-gradient-to-tr from-[#ff5714] to-amber-500 opacity-90"></div>
+            <div class="relative z-10">
+              <img src="/img/picture.jpeg" class="w-72 h-72 sm:w-80 sm:h-80 object-cover brush-frame border-8 border-slate-900" alt="Javier Lopez" />
+              <div class="float-badge-1 absolute -bottom-5 -left-8 bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-2xl text-center w-48">
+                <div class="text-2xl font-extrabold text-[#ff5714]">135K → 26K</div>
+                <div class="text-xs text-slate-400">Write IOPS Tuned</div>
+              </div>
+              <div class="float-badge-2 absolute -top-4 -right-8 bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-2xl text-center w-48">
+                <div class="text-sm font-bold text-white">Go · K8s · AI</div>
+                <div class="text-xs text-amber-400">15+ Years Track Record</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PROPUESTA 5: MUVICO CREATIVE STUDIO (Coral Rose & Purple Gradient)  -->
+    <!-- =================================================================== -->
+    <div x-show="tab === 5" x-cloak class="bg-white text-slate-900">
+      <section class="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-br from-rose-50 via-white to-purple-50">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 font-semibold text-xs uppercase">Creative Startup Studio Vibe</span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mt-4 leading-tight">
+              Full-Stack AI, <br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-purple-600">Go & Cloud Platform</span>
+            </h1>
+            <p class="text-slate-500 mt-4 text-[17px] leading-relaxed">
+              Vibrant startup studio aesthetic with a Coral-to-Purple capsule, brush portrait, and interactive cards showcasing Moneycast, Attention, Airvet, and Rook-Ceph.
+            </p>
+            <div class="mt-8">
+              <a href="/files/Javier_Lopez_Lopez.pdf" target="_blank" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 text-white font-semibold shadow-lg shadow-rose-500/30 transition">
+                Explore Work & CV →
+              </a>
+            </div>
+          </div>
+          <div class="relative flex justify-center py-8">
+            <div class="muvico-capsule bg-gradient-to-tr from-rose-600 via-pink-500 to-purple-600 shadow-2xl"></div>
+            <div class="relative z-10">
+              <img src="/img/picture.jpeg" class="w-72 h-72 sm:w-80 sm:h-80 object-cover brush-frame border-8 border-white" alt="Javier Lopez" />
+              <div class="float-badge-1 absolute -bottom-5 -left-8 bg-white p-4 rounded-2xl shadow-xl text-center w-48">
+                <div class="text-2xl font-extrabold text-rose-600">Moneycast AI</div>
+                <div class="text-xs text-slate-400">LangGraph + Go MCP</div>
+              </div>
+              <div class="float-badge-2 absolute -top-4 -right-8 bg-white p-4 rounded-2xl shadow-xl text-center w-48">
+                <div class="text-sm font-bold text-slate-900">20 Engineers Led</div>
+                <div class="text-xs text-purple-600 font-semibold">Hands-On Head of Eng</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</body>
+</html>

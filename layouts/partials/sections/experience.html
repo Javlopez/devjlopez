@@ -1,59 +1,97 @@
 {{/* Default data */}}
-{{ $title := "Professional milestones" }}
+{{ $title := "Professional Experience & Impact" }}
 {{ $companies := slice
-  (dict "tags" (dict "name" "go"  "url" "/tags/go/") "name" "GlobalWidgets" "role" "Team Leader" "date" "2019 - Present" "text" (slice "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut purus eget nunc. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut purus eget nunc." "Consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut purus eget nunc. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut purus eget nunc."))
-  (dict "name" "TechNova Solutions" "role" "CTO" "date" "2017 - 2019" "text" (slice "Sed ut purus eget nunc. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit."))
-  (dict "name" "BrightMind Inc." "role" "Software Engineer" "date" "2015 - 2017" "text" (slice "Consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut purus eget nunc. Lorem ipsum dolor sit amet, consectetur adipiscing elit."))
+  (dict "tags" (dict "name" "go"  "url" "/tags/go/") "name" "GlobalWidgets" "role" "Team Leader" "date" "2019 - Present" "text" (slice "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut purus eget nunc." ))
+  (dict "name" "TechNova Solutions" "role" "CTO" "date" "2017 - 2019" "text" (slice "Sed ut purus eget nunc. Lorem ipsum dolor sit amet, consectetur adipiscing elit."))
 }}
 
 {{/* Custom data from configuration file */}}
-{{ with site.Data.sections.experience }}
+{{ $secData := cond (eq site.Language.Lang "es") site.Data.es.sections site.Data.sections }}
+{{ $ui := $secData.ui }}
+{{ $timelineBadge := "Career Timeline" }}
+{{ $currentLabel := "Current" }}
+{{ with $ui }}
+  {{ with .timeline_badge }}{{ $timelineBadge = . }}{{ end }}
+  {{ with .current_role }}{{ $currentLabel = . }}{{ end }}
+{{ end }}
+
+{{ with $secData.experience }}
   {{ $companies = slice }}
   {{ if .title }}{{ $title = .title }}{{ end }}
   {{ if .company }}{{ $companies = .company }}{{ end }}
 {{ end }}
 
-<h2 class="text-4xl md:text-5xl lg:text-7xl  text-center font-medium font-poppins text-gray-400">
-  {{ $title }}
-</h2>
-<div class="relative mx-auto mt-12 flex w-full flex-col text-center text-gray-600">
-  <span class="left-1/4 absolute inset-y-0 ml-10 hidden w-0.5 bg-gray-300 md:block"></span>
-  {{ range $index, $element := $companies }}
-    <div class="mt-8 flex flex-col text-center md:flex-row md:text-left">
-      <div class="md:w-1/4">
-        <div class="justify-center md:justify-start font-light text-3xl">
-          {{ $element.name }}
-        </div>
-      </div>
-      <div class="md:w-3/4">
-        <div class="relative flex md:pl-16">
-          <span
-            class="absolute left-7 top-1 hidden h-6 w-6 rounded-full border-2 border-gray-300 bg-white md:block"></span>
+<div class="relative bg-white">
+  <div class="max-w-6xl mx-auto px-6 py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff5714]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#ff5714]"></span>
+        {{ $timelineBadge }}
+      </span>
+      <h2 class="mt-3 text-3xl sm:text-4xl md:text-[42px] leading-[1.15] font-semibold tracking-tight text-slate-900">
+        {{ $title }}
+      </h2>
+    </div>
 
-          <div class="mt-1 flex">
-            <div class="md:-mt-1 md:pl-16"
-             {{ if eq $index 0 }}
-                  style="padding: 21px; padding-left: 4rem; border: 1px solid #ddd; border-radius: 10px; background-color: #ddd;"
+    <div class="relative mt-10 sm:mt-14">
+      {{ range $index, $element := $companies }}
+        {{ $isCurrent := eq $index 0 }}
+        <div class="grid md:grid-cols-[220px_1fr] md:gap-8 pb-8 last:pb-0">
+          <!-- Company / period -->
+          <div class="md:pt-6 md:pr-3 md:text-right">
+            <div class="flex items-center gap-3 md:justify-end">
+              <span class="md:hidden h-2 w-2 rounded-full {{ if $isCurrent }}bg-[#ff5714]{{ else }}bg-gray-300{{ end }}"></span>
+              <h3 class="text-lg sm:text-xl font-semibold {{ if $isCurrent }}text-slate-900{{ else }}text-slate-500{{ end }}">
+                {{ $element.name }}
+              </h3>
+            </div>
+          </div>
+
+          <!-- Timeline card -->
+          <div class="relative md:pl-10 mt-3 md:mt-0">
+            <span class="hidden md:block absolute left-0 top-7 bottom-0 w-px bg-gray-200"></span>
+            <span class="hidden md:block absolute -left-[6px] top-7 h-3 w-3 rounded-full border-2 {{ if $isCurrent }}border-[#ff5714] bg-[#ff5714]{{ else }}border-gray-300 bg-white{{ end }}"></span>
+
+            <div class="rounded-2xl border p-5 sm:p-7 {{ if $isCurrent }}border-orange-200 bg-orange-50/70 shadow-sm{{ else }}border-gray-200 bg-white{{ end }}">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-[#ff5714]">{{ $element.date }}</span>
+                {{ if $isCurrent }}
+                  <span class="rounded-full bg-[#ff5714] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{{ $currentLabel }}</span>
                 {{ end }}
-            >
-              <span class="block font-semibold">{{ $element.date }}</span>
-              <span class="block pt-2 font-header text-xl font-semibold">{{ $element.role }}</span>
-              <span class="block pt-2 text-xl font-light">
+              </div>
+              <h4 class="mt-1 text-lg sm:text-xl font-semibold text-slate-900">{{ $element.role }}</h4>
+
+              {{ with $element.metrics }}
+                <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {{ range . }}
+                    <div class="rounded-xl border border-orange-100 bg-white/80 px-3 py-2">
+                      <div class="text-base font-bold leading-tight text-slate-900">{{ .value }}</div>
+                      <div class="mt-0.5 text-[11px] leading-tight text-slate-500">{{ .label }}</div>
+                    </div>
+                  {{ end }}
+                </div>
+              {{ end }}
+
+              <div class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-slate-600">
                 {{ range $element.text }}
-                  <p class="py-2">{{ . }}</p>
+                  <p class="flex gap-2.5">
+                    <span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-orange-300"></span>
+                    <span>{{ . }}</span>
+                  </p>
                 {{ end }}
-             
-                <span class="text-sm">
-                  <span class="text-lg lg:text-xl font-medium">Stack:
-                    {{ range $element.tags }}
-                      <a href="{{ .url }}" class="text-blue-500 hover:underline">#{{ .name }}</a>
-                    {{ end }}
-                  </span>
-                </span>
+              </div>
+
+              {{ with $element.tags }}
+                <div class="mt-5 flex flex-wrap gap-1.5">
+                  {{ range . }}
+                    <a href="{{ .url }}" class="rounded-lg border border-orange-100 bg-orange-50 px-2.5 py-1 text-xs font-medium text-[#ff5714] transition hover:bg-[#ff5714] hover:text-white">#{{ .name }}</a>
+                  {{ end }}
+                </div>
+              {{ end }}
             </div>
           </div>
         </div>
-      </div>
+      {{ end }}
     </div>
-  {{ end }}
+  </div>
 </div>

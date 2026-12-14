@@ -1,9 +1,30 @@
 title1 = "Software Engineer"
-text1  = "I'm Javier Lopez Lopez, and with over 15 years of experience as a Senior Software Engineer, I specialize in solving complex technical problems through software development."
+text1  = "I'm Javier Lopez Lopez — a Senior Software Engineer, Cloud Platform Specialist, and Tech Lead with 15+ years building high-scale distributed systems in Go, Python, and TypeScript across fintech, healthcare, and e-commerce."
 avatar = "img/picture.jpeg"
+text2  = "Javier Lopez Lopez"
 
-title2 = "Manager"
-title3 = "DevOps"
+title2 = "Tech Lead"
+title3 = "AI & DevOps"
 
-text3 = "My approach is defined by a hands-on, results-oriented mindset. I am passionate about continuous learning and take pride in delivering significant value to the organizations I work with."
-description = "I am a versatile Software Engineer with a passion for building and leading high-performing teams. With a strong background in software development and infrastructure management, I have excelled as both a Tech Lead and Manager, overseeing engineering teams and delivering reliable solutions. My leadership is results-driven, ensuring high-quality software is delivered on time and within scope."
+text3 = "Driving multi-cloud infrastructure on AWS & GCP with Pulumi as IaC, Kubernetes (EKS, Karpenter, KEDA), and AI-native agentic workflows with Claude Code, LangGraph, MCP, and RAG."
+description = "Proven track record delivering measurable engineering impact: +40% AWS infrastructure cost reduction, 60% faster MTTR via Datadog & Prometheus observability, 50% fewer production incidents, and Python-to-Go migrations yielding 40% higher performance and 60% lower memory footprint. Former Head of Engineering (20-person org) and Open-Source Contributor to Rook and Ceph."
+
+[[metrics]]
+  value = "15+"
+  label = "Years of Experience"
+  detail = "Distributed Systems, Go, Python & Cloud"
+
+[[metrics]]
+  value = "+40%"
+  label = "Cloud Cost Reduction"
+  detail = "Graviton, Savings Plans, KEDA & S3 Tiering"
+
+[[metrics]]
+  value = "-60%"
+  label = "MTTR & Memory Footprint"
+  detail = "Datadog Observability & Python-to-Go Migration"
+
+[[metrics]]
+  value = "200+"
+  label = "Infra PRs & Zero-Downtime"
+  detail = "EKS 1.34, Aurora 17.9 Blue/Green & Pulumi IaC"

@@ -1,0 +1,169 @@
+[[row1]]
+  name = "Go (Golang)"
+  logo = "/img/tech/go.svg"
+  desc = "High-concurrency gRPC/REST microservices (1M+ req/day), K8s operators & CLI tooling"
+
+[[row1]]
+  name = "Python"
+  logo = "/img/tech/python.svg"
+  desc = "FastAPI backends, async data pipelines, AI/LLM orchestration & automation"
+
+[[row1]]
+  name = "AWS Cloud"
+  logo = "/img/tech/aws-logo.svg"
+  desc = "Multi-region architectures, +40% FinOps cost optimization, VPC networking & IAM"
+
+[[row1]]
+  name = "Kubernetes"
+  logo = "/img/tech/kubernetes.svg"
+  desc = "Zero-downtime cluster migrations & upgrades across EKS/GKE/KOPS/bare-metal, multi-region admin, Karpenter & KEDA"
+
+[[row1]]
+  name = "Pulumi IaC"
+  logo = "/img/tech/pulumi.svg"
+  desc = "200+ infrastructure PRs in TypeScript & Go automating AWS, GCP & Kubernetes"
+
+[[row1]]
+  name = "TypeScript"
+  logo = "/img/tech/typescript.svg"
+  desc = "Cloud infrastructure as code (Pulumi), full-stack apps & developer platforms"
+
+[[row1]]
+  name = "PHP"
+  logo = "/img/tech/php.svg"
+  desc = "High-traffic e-commerce platforms (Linio/ClickBus), legacy-to-microservices migrations & APIs"
+
+[[row1]]
+  name = "Claude / Anthropic"
+  logo = "/img/tech/anthropic.svg"
+  desc = "Multi-agent committees (Haiku/Sonnet/Opus), MCP servers in Go & Claude Code"
+
+[[row1]]
+  name = "LangChain & LangGraph"
+  logo = "/img/tech/langchain.svg"
+  desc = "Stateful multi-agent workflows, RAG pipelines, pgvector & tool-calling agents"
+
+[[row1]]
+  name = "Google Cloud (GCP)"
+  logo = "/img/tech/gcp.svg"
+  desc = "GKE clusters, Cloud VM fleet migrations, Secret Manager & multi-cloud setups"
+
+[[row1]]
+  name = "Terraform"
+  logo = "/img/tech/terraform.svg"
+  desc = "Reusable IaC modules, multi-account AWS/GCP provisioning & state automation"
+
+[[row1]]
+  name = "Docker"
+  logo = "/img/tech/docker.svg"
+  desc = "Multi-stage distroless builds, container security scanning & local dev stacks"
+
+[[row1]]
+  name = "ArgoCD"
+  logo = "/img/tech/argocd.svg"
+  desc = "GitOps continuous delivery, multi-cluster app-of-apps & automated rollbacks"
+
+[[row1]]
+  name = "Helm"
+  logo = "/img/tech/helm.svg"
+  desc = "Custom production charts, release lifecycle automation & K8s standardization"
+
+[[row1]]
+  name = "GitHub Actions"
+  logo = "/img/tech/githubactions.svg"
+  desc = "Fast CI/CD workflows, OIDC keyless cloud auth & automated Pulumi previews"
+
+[[row1]]
+  name = "Node.js"
+  logo = "/img/tech/nodejs.svg"
+  desc = "Event-driven microservices, real-time booking APIs & serverless workers"
+
+[[row1]]
+  name = "gRPC / Protobuf"
+  logo = "/img/tech/grpc.svg"
+  desc = "Low-latency binary contracts, bidirectional streaming & polyglot service mesh"
+
+[[row2]]
+  name = "PostgreSQL / Aurora"
+  logo = "/img/tech/postgresql.svg"
+  desc = "Zero-downtime Blue/Green upgrades, query tuning (-80% write IOPS), pgvector & replicas"
+
+[[row2]]
+  name = "MySQL"
+  logo = "/img/tech/mysql.svg"
+  desc = "High-availability transactional schemas, Percona/Galera clusters & query tuning"
+
+[[row2]]
+  name = "Redis"
+  logo = "/img/tech/redis.svg"
+  desc = "Distributed caching, sub-millisecond session stores, pub/sub & rate limiting"
+
+[[row2]]
+  name = "MongoDB"
+  logo = "/img/tech/mongodb.svg"
+  desc = "Document data modeling, aggregation pipelines & high-throughput event stores"
+
+[[row2]]
+  name = "Ceph Storage"
+  logo = "/img/tech/ceph.svg"
+  desc = "Distributed block, object & file storage clusters, RADOS & performance tuning"
+
+[[row2]]
+  name = "CNCF Rook"
+  logo = "/img/tech/rook.svg"
+  desc = "Open-source contributor & maintainer of cloud-native Ceph operators on K8s"
+
+[[row2]]
+  name = "Linux"
+  logo = "/img/tech/linux.svg"
+  desc = "15+ years kernel tuning, networking, eBPF/systemd, hardening & troubleshooting"
+
+[[row2]]
+  name = "Debian"
+  logo = "/img/tech/debian.svg"
+  desc = "Production server hardening, custom package builds & bare-metal provisioning"
+
+[[row2]]
+  name = "Ansible"
+  logo = "/img/tech/ansible.svg"
+  desc = "Configuration management, zero-touch fleet provisioning & security playbooks"
+
+[[row2]]
+  name = "Jenkins"
+  logo = "/img/tech/jenkins.svg"
+  desc = "Enterprise CI/CD pipelines, automated testing matrices & multi-stage deploys"
+
+[[row2]]
+  name = "Bash Scripting"
+  logo = "/img/tech/bash.svg"
+  desc = "Systems automation, incident diagnostics, backup tooling & CI/CD glue scripts"
+
+[[row2]]
+  name = "Prometheus"
+  logo = "/img/tech/prometheus.svg"
+  desc = "Custom exporters, PromQL alerting rules, SLO tracking & K8s metrics"
+
+[[row2]]
+  name = "Grafana"
+  logo = "/img/tech/grafana.svg"
+  desc = "Executive & SRE observability dashboards, Loki logs & unified telemetry"
+
+[[row2]]
+  name = "Datadog"
+  logo = "/img/tech/datadog.svg"
+  desc = "Distributed APM tracing, live profiling, log pipelines & cardinality FinOps"
+
+[[row2]]
+  name = "Apache Kafka"
+  logo = "/img/tech/kafka.svg"
+  desc = "High-throughput event streaming, consumer groups & async Go worker pipelines"
+
+[[row2]]
+  name = "OpenSearch"
+  logo = "/img/tech/opensearch.svg"
+  desc = "Full-text search clusters, Temporal visibility offload & log analytics"
+
+[[row2]]
+  name = "Temporal.io"
+  logo = "/img/tech/temporal.svg"
+  desc = "Durable distributed workflow orchestration, state machines & OpenSearch backend"

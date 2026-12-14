@@ -1,27 +1,37 @@
-title = "Focused on impact and continuous growth."
+title = "Core Engineering Pillars & Technical Stack"
 
 [[skill]]
-  title = "Polyglot Software Engineer"
-  text  = "As a polyglot developer, I specialize in Go, PHP, and Python, building scalable, testable, and maintainable solutions. With extensive experience in developing microservices and architecting robust software across various platforms, I ensure seamless integration and adaptability. While my focus is on these core languages, my expertise extends to a variety of other technologies and frameworks, allowing me to approach challenges with a broad, versatile toolkit."
+  title = "Go, Python & Distributed Systems"
+  text  = "15+ years designing low-latency microservices and REST/gRPC APIs serving 1M+ daily requests with Clean Architecture, DDD, and hexagonal ports-and-adapters. Led Python-to-Go migrations cutting latency by 35% and memory by 60%."
   icon  = "bxl-go-lang"
-
+  tags  = ["Go (Golang)", "Python", "TypeScript", "gRPC", "Protobuf", "REST", "GraphQL", "Clean Architecture", "DDD"]
 
 [[skill]]
-  title = "Cloud Architecture & Infrastructure"
-  text  = "With extensive experience in cloud computing, I specialize in designing and managing scalable, secure, and cost-effective solutions, primarily on AWS. My expertise includes containerized applications and traditional infrastructure. I also have a strong background in Infrastructure as Code, ensuring efficient, automated deployments."
+  title = "Cloud Platform & Infrastructure as Code"
+  text  = "Owns multi-cloud infrastructure across AWS and GCP with Pulumi (TypeScript & Go), Terraform, and Ansible as a single source of truth. Drove a +40% AWS cost reduction via Graviton/ARM64 standardization, Savings Plans, Reserved Instances, and S3 tiering."
   icon  = "bx-cloud"
+  tags  = ["AWS", "GCP", "Pulumi (TS & Go)", "Terraform", "Graviton / ARM64", "S3", "CloudFront", "Cloudflare", "Tailscale"]
 
 [[skill]]
-  title = "Kubernetes & Container Orchestration"
-  text  = "Expert in Kubernetes for deploying and managing scalable, containerized applications. I have extensive experience with multi-architecture builds and orchestrating complex environments. Additionally, I have contributed to the Rook open-source project, showcasing my expertise in Kubernetes storage solutions."
-  icon  = "bxl-docker"
+  title = "Kubernetes & Cloud-Native Orchestration"
+  text  = "Led company-wide EKS 1.30 → 1.34 upgrade campaigns across multi-region clusters. Expert in Karpenter node provisioning, KEDA event-driven autoscaling, VPC CNI custom networking, PodDisruptionBudgets, Helm, and Rook-Ceph cloud-native storage."
+  icon  = "bxl-kubernetes"
+  tags  = ["Kubernetes", "EKS", "Karpenter", "KEDA", "Helm", "ArgoCD", "Flux CD", "Docker", "Rook-Ceph", "Istio / Envoy"]
 
 [[skill]]
-  title = "Leadership & Team Building"
-  text  = "Built and led an IT team from the ground up, fostering a high-performing culture focused on collaboration and innovation. With experience managing global teams, I have successfully coordinated efforts across different time zones and cultures, driving projects to completion and delivering impactful results."
-  icon  = "bx-leadership"
+  title = "AI Platform & Agentic Workflows"
+  text  = "Daily practitioner of AI-native development with Claude Code. Builds production multi-agent LLM applications using LangGraph committees (Haiku → Sonnet → Opus), Amazon Bedrock, Claude API, custom MCP servers in Go, RAG over pgvector, and QLoRA/vLLM."
+  icon  = "bx-bot"
+  tags  = ["Claude Code", "Claude API", "Amazon Bedrock", "LangGraph", "MCP Server", "RAG (pgvector)", "QLoRA", "vLLM", "Ollama"]
 
 [[skill]]
-  title = "Software Architecture & Microservices"
-  text  = "Designed and implemented a microservices-based architecture, leveraging Kubernetes for container orchestration, ensuring scalability and resilience. With a strong focus on DevOps practices, I have streamlined CI/CD pipelines, enabling rapid and reliable deployment. Proficient in setting up monitoring solutions using Prometheus and Grafana, ensuring real-time insights into application performance and system health."
-  icon  = "bx-cube"
+  title = "Data Layer, Observability & SRE"
+  text  = "Production mastery of Aurora PostgreSQL (zero-downtime Blue/Green upgrades to 17.9, connection pooling, autovacuum tuning), OpenSearch, Temporal, Kafka, and Redis/Valkey. Cut MTTR by 60% and production incidents by 50% using Datadog, Prometheus, and Grafana."
+  icon  = "bx-data"
+  tags  = ["Aurora PostgreSQL", "OpenSearch", "Temporal", "Kafka", "Redis / Valkey", "Datadog", "Prometheus", "Grafana"]
+
+[[skill]]
+  title = "Technical Leadership, DevEx & Security"
+  text  = "Former Head of Engineering and CTO (hands-on) who built and led a 20-person engineering org. Established CI/CD pipelines cutting deploys from hours to minutes, cloud dev VM fleets, OIDC/SSO zero-trust access, and Vanta (HIPAA / SOC 2 Type II) compliance."
+  icon  = "bx-shield-quarter"
+  tags  = ["Tech Leadership", "DevEx", "GitHub Actions", "OIDC / SSO", "IAM", "Vanta (HIPAA / SOC2)", "Agile / Scrum"]

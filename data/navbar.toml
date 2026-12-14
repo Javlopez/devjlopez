@@ -8,15 +8,26 @@ logo  = "img/devjlopez-high-resolution-logo-transparent.png"
   target      = "_self"
 
 [[menu]]
+  text        = "Experience"
+  description = "My career trajectory"
+  link        = "/#experience"
+  target      = "_self"
+
+[[menu]]
+  text        = "Projects"
+  description = "Featured AI & Open Source projects"
+  link        = "/#projects"
+  target      = "_self"
+
+[[menu]]
   text        = "Posts"
-  description = "Read my latest posts"
+  description = "Read my latest technical posts"
   link        = "/posts"
   target      = "_self"
 
-
 [[menu]]
-  text        = "Email: sjavierlopez@gmail.com"
-  description = "Send me and email"
+  text        = "sjavierlopez@gmail.com"
+  description = "Send me an email"
   link        = "mailto:sjavierlopez@gmail.com"
   target      = "_blank"
 
@@ -24,5 +35,5 @@ logo  = "img/devjlopez-high-resolution-logo-transparent.png"
 [button]
   enabled = true
   text    = "Get my CV"
-  link    = "files/Javier_Lopez_Lopez.pdf"
+  link    = "/files/Javier_Lopez_Lopez.pdf"
   target  = "_blank"

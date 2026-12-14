@@ -1,0 +1,64 @@
+[[slide]]
+  category = "Kubernetes y Orquestación Cloud-Native"
+  title = "Kubernetes: Clústeres Multirregión, Upgrades sin Downtime y Operadores"
+  logo = "/img/tech/kubernetes.svg"
+  summary = "Lideré múltiples actualizaciones y migraciones de clústeres de Kubernetes sin tiempo de inactividad en entornos de producción multirregión US/EU (EKS, GKE, KOPS, KubeOne y bare-metal)."
+  highlights = [
+    "Administración de clústeres multirregión, PodDisruptionBudgets y redes personalizadas VPC CNI para eliminar agotamiento de IPs",
+    "Aprovisionamiento dinámico de nodos con Karpenter (Graviton/ARM64) y autoescalado orientado a eventos con KEDA",
+    "Operadores de Kubernetes y CRDs en Go (contribuidor upstream de CNCF Rook-Ceph) + GitOps con ArgoCD, Flux CD y Helm"
+  ]
+
+[[slide]]
+  category = "Arquitectura Cloud, IaC y FinOps"
+  title = "AWS y GCP: Arquitecturas Escalables, Redes y +40% Reducción de Costos"
+  logo = "/img/tech/aws-logo.svg"
+  summary = "Propiedad de extremo a extremo de infraestructura multi-cuenta y multirregión definida 100% como código con Pulumi (TypeScript y Go, 200+ PRs) y Terraform."
+  highlights = [
+    "Reducción del +40% en costos de AWS mediante migración a Graviton/ARM64, Savings Plans, Instancias Reservadas y S3 Tiering",
+    "Migraciones cloud sin downtime (flota de VMs de desarrollo de AWS a GCP, modernización de AWS en Síclo y SchoolControl)",
+    "Redes VPC multirregión, migraciones DNS en Cloudflare/Ploy, malla Tailscale y cumplimiento Vanta (HIPAA / SOC 2)"
+  ]
+
+[[slide]]
+  category = "Arquitectura Backend y Sistemas Distribuidos"
+  title = "Go (Golang) y Python: Microservicios de Alta Concurrencia y Migraciones"
+  logo = "/img/tech/go.svg"
+  summary = "Más de 15 años diseñando sistemas distribuidos, APIs gRPC/REST con más de 1M+ de peticiones diarias y liderando migraciones hacia lenguajes modernos."
+  highlights = [
+    "Lideré migraciones de Python a Go (Airvet) y de PHP a Python (GFI/Kerio): +40% rendimiento, -35% latencia y -60% memoria",
+    "Optimicé workers de alto volumen en Go reduciendo el uso de CPU de 91% → 43% y las IOPS de escritura de 135K → 26K",
+    "Diseñé Genesis (plano de control para Ceph en Go y gRPC) y motores transaccionales de alto volumen (Síclo, Linio)"
+  ]
+
+[[slide]]
+  category = "Plataformas de IA y Flujos Multi-Agente"
+  title = "Claude, LangGraph, Bedrock y MCP: IA Multi-Agente en Producción"
+  logo = "/img/tech/anthropic.svg"
+  summary = "Diseño de plataformas autónomas de LLMs multi-agente e integración diaria de flujos de ingeniería asistidos por IA en producción."
+  highlights = [
+    "Creador de Moneycast: plataforma de 12 servicios en Go + Python con comités de agentes LangGraph (Haiku → Sonnet → Opus) y RAG sobre pgvector",
+    "Desarrollo de servidores Model Context Protocol (MCP) en Go y automatización de IaC y diagnóstico de incidentes con Claude Code"
+  ]
+
+[[slide]]
+  category = "Bases de Datos, Almacenamiento y Alta Disponibilidad"
+  title = "PostgreSQL / Aurora, MySQL, Redis, MongoDB y Almacenamiento Ceph"
+  logo = "/img/tech/postgresql.svg"
+  summary = "Ingeniería avanzada de bases de datos relacionales, NoSQL, en memoria y almacenamiento distribuido cloud-native de bloques, objetos y archivos."
+  highlights = [
+    "Upgrades Blue/Green sin downtime en Aurora PostgreSQL, escalado de pools de conexiones (5K → 10K) y ajuste de autovacuum",
+    "Consolidación de clústeres Temporal y descarga de visibilidad hacia OpenSearch para eliminar contención en PostgreSQL",
+    "Optimización de consultas SQL sobre miles de millones de registros (Aurea/Lyris), clústeres MySQL/Redis y almacenamiento Rook-Ceph"
+  ]
+
+[[slide]]
+  category = "SRE, Observabilidad, Linux y Liderazgo Técnico"
+  title = "Linux, Debian, Ansible, Jenkins, Datadog, Prometheus y Liderazgo"
+  logo = "/img/tech/linux.svg"
+  summary = "Desde tuning de kernel en Linux y automatización CI/CD hasta la creación y liderazgo de equipos de ingeniería de 20 personas como CTO / Head of Engineering."
+  highlights = [
+    "Reducción de MTTR en 60% e incidentes en 50% con Datadog APM, Prometheus, Grafana y NodeLocal DNSCache",
+    "Automatización CI/CD con GitHub Actions, ArgoCD, Jenkins, Ansible y Bash, reduciendo despliegues de horas a minutos",
+    "Construí y lideré una organización de ingeniería de 20 personas en Síclo y fui CTO / Chief Architect práctico en ClickBus, GFI y Aurea"
+  ]

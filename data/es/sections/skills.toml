@@ -1,0 +1,37 @@
+title = "Pilares de Ingeniería y Stack Técnico"
+
+[[skill]]
+  title = "Go, Python y Sistemas Distribuidos"
+  text  = "Más de 15 años diseñando microservicios de baja latencia y APIs REST/gRPC con más de 1M+ de peticiones diarias aplicando Clean Architecture, DDD y arquitectura hexagonal. Lideré migraciones de Python a Go reduciendo la latencia en 35% y el uso de memoria en 60%."
+  icon  = "bxl-go-lang"
+  tags  = ["Go (Golang)", "Python", "TypeScript", "gRPC", "Protobuf", "REST", "GraphQL", "Clean Architecture", "DDD"]
+
+[[skill]]
+  title = "Plataformas Cloud e Infraestructura como Código"
+  text  = "Propiedad de infraestructura multi-cloud en AWS y GCP con Pulumi (TypeScript y Go), Terraform y Ansible como única fuente de verdad. Logré una reducción del +40% en costos de AWS mediante migración a Graviton/ARM64, Savings Plans, Instancias Reservadas y S3 Tiering."
+  icon  = "bx-cloud"
+  tags  = ["AWS", "GCP", "Pulumi (TS & Go)", "Terraform", "Graviton / ARM64", "S3", "CloudFront", "Cloudflare", "Tailscale"]
+
+[[skill]]
+  title = "Kubernetes y Orquestación Cloud-Native"
+  text  = "Lideré actualizaciones y migraciones de clústeres de Kubernetes sin downtime en entornos multirregión (EKS, GKE, KOPS, KubeOne y bare-metal). Experto en administración multi-clúster, Karpenter, autoescalado con KEDA, redes VPC CNI, Helm y almacenamiento Rook-Ceph."
+  icon  = "bxl-kubernetes"
+  tags  = ["Kubernetes", "EKS / GKE", "Karpenter", "KEDA", "Helm", "ArgoCD", "Flux CD", "Docker", "Rook-Ceph", "Istio / Envoy"]
+
+[[skill]]
+  title = "Plataformas de IA y Flujos Multi-Agente"
+  text  = "Practicante diario de desarrollo nativo con IA usando Claude Code. Construyo aplicaciones LLM multi-agente en producción con comités en LangGraph (Haiku → Sonnet → Opus), Amazon Bedrock, Claude API, servidores MCP en Go, RAG sobre pgvector y QLoRA/vLLM."
+  icon  = "bx-bot"
+  tags  = ["Claude Code", "Claude API", "Amazon Bedrock", "LangGraph", "MCP Server", "RAG (pgvector)", "QLoRA", "vLLM", "Ollama"]
+
+[[skill]]
+  title = "Capa de Datos, Observabilidad y SRE"
+  text  = "Dominio en producción de Aurora PostgreSQL (upgrades Blue/Green sin downtime, escalado de conexiones y ajuste de autovacuum), OpenSearch, Temporal, Kafka y Redis/Valkey. Reduje el MTTR en 60% y los incidentes en 50% con Datadog, Prometheus y Grafana."
+  icon  = "bx-data"
+  tags  = ["Aurora PostgreSQL", "OpenSearch", "Temporal", "Kafka", "Redis / Valkey", "Datadog", "Prometheus", "Grafana"]
+
+[[skill]]
+  title = "Liderazgo Técnico, DevEx y Seguridad"
+  text  = "Ex Head of Engineering y CTO práctico que construyó y lideró una organización de ingeniería de 20 personas. Establecí pipelines CI/CD reduciendo despliegues de horas a minutos, flotas de VMs en la nube, acceso OIDC/SSO y cumplimiento Vanta (HIPAA / SOC 2)."
+  icon  = "bx-shield-quarter"
+  tags  = ["Liderazgo Técnico", "DevEx", "GitHub Actions", "OIDC / SSO", "IAM", "Vanta (HIPAA / SOC2)", "Agile / Scrum"]

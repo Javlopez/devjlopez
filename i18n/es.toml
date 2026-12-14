@@ -1,0 +1,56 @@
+[hero_greeting]
+other = "Hola, soy"
+
+[hero_roles]
+other = "['Javier Lopez', 'Arquitecto Cloud y Plataformas', 'Ingeniero Senior en Go', 'Creador de Plataformas IA', 'Líder de DevOps y SRE']"
+
+[hero_title_html]
+other = "Ingeniero Senior de <br />Software, Cloud e <br /><span class=\"text-[#ff5714]\">IA</span>"
+
+[hero_intro_p1_html]
+other = "Con <strong class=\"text-slate-800 font-semibold\">más de 15 años de experiencia práctica</strong> diseñando sistemas distribuidos de alta concurrencia, microservicios de baja latencia en <strong class=\"text-slate-800 font-semibold\">Go y Python</strong>, e infraestructura crítica construida bajo los más altos estándares de rendimiento, seguridad y disponibilidad."
+
+[hero_intro_p2_html]
+other = "Especialista en orquestación multirregión con <strong class=\"text-slate-800 font-semibold\">Kubernetes</strong>, administración avanzada de sistemas <strong class=\"text-slate-800 font-semibold\">Linux</strong> y arquitecturas multi-cloud en <strong class=\"text-slate-800 font-semibold\">AWS y GCP</strong> automatizadas con <strong class=\"text-slate-800 font-semibold\">Pulumi y Terraform IaC</strong>—desplegando plataformas de IA multi-agente en producción con <strong class=\"text-slate-800 font-semibold\">Claude Code, LangGraph, MCP y RAG</strong>."
+
+[explore_work]
+other = "Ver Experiencia"
+
+[download_cv]
+other = "Descargar CV"
+
+[stat_prs]
+other = "PRs y Deploys en Pulumi IaC"
+
+[stat_exp]
+other = "15+ Años de Experiencia"
+
+[stat_cost]
+other = "Reducción de Costos AWS"
+
+[tech_stack_title]
+other = "Stack Tecnológico en Producción y Ecosistema"
+
+[tech_stack_hint]
+other = "Pasa el cursor sobre cualquier tecnología para ver mi experiencia"
+
+[what_i_do_badge]
+other = "Lo Que Hago — Experiencia a Detalle"
+
+[what_i_do_title]
+other = "Especialidad en Ingeniería e Impacto Real"
+
+[companies_title]
+other = "Orgulloso de haber contado con la confianza de estas empresas"
+
+[blog_subtitle]
+other = "Artículos sobre microservicios en Go, Kubernetes, arquitectura cloud, almacenamiento distribuido e ingeniería de IA."
+
+[technical_article]
+other = "Artículo Técnico"
+
+[read_more]
+other = "Leer Más"
+
+[min_read]
+other = "Min de lectura"

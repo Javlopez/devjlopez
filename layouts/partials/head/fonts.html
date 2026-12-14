@@ -1,5 +1,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto:wght@300;400;600&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;600&display=swap"
   rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          roboto: ['Roboto', 'sans-serif'],
+          poppins: ['Poppins', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  [x-cloak] { display: none !important; }
+
+  /* Muvico Rotated Capsule behind Hero Portrait */
+  .muvico-capsule {
+    position: absolute;
+    width: 480px;
+    height: 290px;
+    border-radius: 18rem;
+    transform: translate(-50%, -50%) rotate(135deg);
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+  }
+
+  /* Brush organic frame for Hero Portrait */
+  .brush-frame {
+    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.18);
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .float-badge-1 { animation: floatSlow 4.5s ease-in-out infinite; }
+  .float-badge-2 { animation: floatSlow 5.5s ease-in-out 1s infinite; }
+</style>
